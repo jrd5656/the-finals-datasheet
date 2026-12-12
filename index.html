@@ -250,7 +250,7 @@ footer h3{color:var(--text);font-size:15px;letter-spacing:.1em;text-transform:up
     <div><b>DPM*</b> - Damage Per Magazine</div>
     <div><b>RT*</b> - Reload Time</div>
     <div><b>RPM*</b> - Rate (of fire) per minute</div>
-    <div><b>DPS*</b> - Damage Per Second</div>
+    <div><b>DPS*</b> - Damage per second, sustained (for burst weapons, accounts for burst delay)</div>
     <div><b>⭐</b> - Current meta in high elo</div>
     <div><b>⭐?</b> - Meta status shifted in a recent patch; under re-evaluation by Krome</div>
   </div>
@@ -367,6 +367,7 @@ $("#sort").addEventListener("change", e => { state.sort = e.target.value; render
 
 function sortVal(w, key){
   if (key === "ttk") return selfTTK(w);
+  if (key === "dps_body") return effDps(w);
   if (key === "rt_tactical") return w.rt_tactical;
   const v = w[key];
   return (v===null||v==="") ? null : v;
@@ -399,7 +400,7 @@ function cardHTML(w){
       <span class="wtype">${esc(w.type || "?")}</span>
     </div>
     <div class="statgrid">
-      <div class="stat"><span class="k">DPS body</span><span class="v">${fmt(w.dps_body)}</span></div>
+      <div class="stat"><span class="k" title="Sustained DPS — for burst weapons, accounts for burst delay">DPS body</span><span class="v">${fmt(effDps(w))}</span></div>
       <div class="stat"><span class="k">RPM</span><span class="v">${fmt(w.rpm)}</span></div>
       <div class="stat"><span class="k">Magazine</span><span class="v">${fmt(w.mag)}</span></div>
       <div class="stat"><span class="k">TTK ${CLS_LABEL[w.cls]}</span><span class="v">${ttk===null||ttk===""?"-":ttk.toFixed(2)+"s"}</span></div>
@@ -428,7 +429,7 @@ function fullTable(w){
     ${sec("Special",[
       ["Shots per burst",w.burst_shots],["Burst delay (s)",w.burst_delay],
       ["DPM body",w.dpm_body],["DPM head",w.dpm_head],
-      ["DPS body",w.dps_body],["DPS head",w.dps_head]
+      ["DPS body"+(w.burst_shots?" (eff.)":""),effDps(w)],["DPS head"+(w.burst_shots?" (eff.)":""),effDps(w,true)]
     ])}
     ${sec("TTK vs Light",[
       ["TTK body (s)",w.ttk_b_light],["STK body",w.stk_b_light],["REQ ACC body",w.acc_b_light,true],
@@ -487,7 +488,7 @@ const CMP_ROWS = [
   ["RPM", w=>w.rpm, true],["Magazine", w=>w.mag, true],
   ["RT tactical (s)", w=>w.rt_tactical, false],["RT empty (s)", w=>w.rt_empty, false],
   ["DPM body", w=>w.dpm_body, true],["DPM head", w=>w.dpm_head, true],
-  ["DPS body", w=>w.dps_body, true],["DPS head", w=>w.dps_head, true],
+  ["DPS body", w=>effDps(w), true],["DPS head", w=>effDps(w,true), true],
   ["TTK (own class)", w=>selfTTK(w), false],["STK (own class)", w=>stkSelf(w), false]
 ];
 function openCompare(){
@@ -539,7 +540,7 @@ document.addEventListener("keydown", e => {
 const CLS_COLOR = {light:"#4da3ff", medium:"#b07cff", heavy:"#ff5c5c"};
 let scPts = [];
 function ttkFor(w, vs){ if(vs==="own") return selfTTK(w); if(vs==="light") return w.ttk_b_light; if(vs==="medium") return w.ttk_b_med; if(vs==="heavy") return w.ttk_b_heavy; return null; }
-function effDps(w){ const d=w.dps_body; if(d==null) return null; if(w.burst_shots!=null && w.burst_delay!=null && w.rpm!=null && w.rpm>0 && w.burst_shots>1){ const shot=60/w.rpm; const cycle=(w.burst_shots-1)*shot+w.burst_delay; if(cycle>0) return (w.burst_shots*w.dmg_body)/cycle; } return d; }
+function effDps(w, head){ const d=head?w.dps_head:w.dps_body; const dmg=head?w.dmg_head:w.dmg_body; if(d==null) return null; if(w.burst_shots!=null && w.burst_delay!=null && w.rpm!=null && w.rpm>0 && w.burst_shots>1 && dmg!=null){ const shot=60/w.rpm; const cycle=(w.burst_shots-1)*shot+w.burst_delay; if(cycle>0) return (w.burst_shots*dmg)/cycle; } return d; }
 function drawScatter(){
   const cv = $("#scatter");
   const dpr = window.devicePixelRatio||1;
