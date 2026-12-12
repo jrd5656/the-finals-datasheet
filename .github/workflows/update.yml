@@ -1,8 +1,6 @@
 name: Update weapon snapshots
 on:
-  schedule:
-    - cron: "0 6 * * *"   # daily at 06:00 UTC
-  workflow_dispatch:        # can also be run manually from the Actions tab
+  workflow_dispatch:        # manual runs only (daily schedule disabled)
 
 jobs:
   update:
