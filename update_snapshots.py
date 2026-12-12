@@ -83,9 +83,15 @@ def parse_weapons(rows):
         typ = (r[2] if len(r) > 2 else "").strip()
         if not name or typ in ("Primary Stats", "Special Stats"):
             continue
+        meta = name.startswith("\u2b50")
+        meta_pending = False
+        clean_name = name.lstrip("\u2b50").lstrip()
+        if clean_name.startswith("?"):
+            meta_pending = True
+            clean_name = clean_name[1:].strip()
         out.append({
-            "cls": cls, "name": name.lstrip("\u2b50"),
-            "meta": name.startswith("\u2b50"), "type": typ,
+            "cls": cls, "name": clean_name,
+            "meta": meta, "meta_pending": meta_pending, "type": typ,
             "firing_mode": (r[3] if len(r) > 3 else "").strip(),
             "dmg_body": num(r[4]), "dmg_head": num(r[5]), "dmg_env": num(r[6]),
             "rpm": num(r[7]), "mag": num(r[8]),
