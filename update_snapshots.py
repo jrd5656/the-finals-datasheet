@@ -150,7 +150,7 @@ def main():
     if ver not in vers:
         # New version becomes the latest: extend the manifest and replace LATEST.
         html = html[:m_ver.start(1)] + json.dumps(vers + [ver]) + html[m_ver.end(1):]
-        m_lat = re.search(r"const LATEST = (\[.*?\]);", html, re.S)
+        m_lat = re.search(r"(?:const|let) LATEST = (\[.*?\]);", html, re.S)
         if not m_lat:
             print("ERROR: LATEST block not found in index.html")
             print("changed=no")
