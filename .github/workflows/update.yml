@@ -17,6 +17,7 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
           cat result.txt
       - name: Commit and push the new snapshot
         if: ${{ steps.check.outputs.changed == 'true' }}
