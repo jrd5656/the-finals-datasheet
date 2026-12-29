@@ -3,308 +3,639 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Finals - Weapon Datasheet</title>
+<title>The Finals: Weapon Datasheet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=Saira+Extra+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0d12; --panel:#12151d; --panel2:#181c27; --line:#272b3a;
-  --text:#e9ebf2; --muted:#b9c2d0; --accent:#ff3b3b; --accent-dk:#b32222;
-  --gold:#f4c14d; --green:#3ddc84; --amber:#ffb454;
-  --light:#4da3ff; --medium:#b07cff; --heavy:#ff5c5c;
+  --bg:#0A0A0B; --black:#000; --panel:#141416; --panel2:#1A1A1E; --line:#26262B; --line2:#3A3A41;
+  --text:#FFFFFF; --muted:#A9A9B0; --faint:#77777E;
+  --red:#D21F3C; --red-hi:#F0344F;
+  --good:#3ECF7A; --bad:#FF5C6E; --warn:#E8A33D;
+  --c-light:#4da3ff; --c-medium:#b07cff; --c-heavy:#ff5c5c;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background-color:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55;
-  background-image:linear-gradient(rgba(11,13,18,.8),rgba(11,13,18,.8)),url('background2.jpg');
-  background-size:contain;background-position:center;background-repeat:no-repeat;background-attachment:fixed;
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Saira",system-ui,sans-serif;font-size:15px;line-height:1.5}
+h1,h2,h3,.wname,.disp{font-family:"Saira Extra Condensed",sans-serif;font-weight:800;text-transform:uppercase}
+a{color:var(--red-hi)}
+button{font-family:inherit;cursor:pointer}
+::selection{background:var(--red);color:#fff}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:var(--black);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:0 28px;height:46px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{height:20px;width:auto;display:block}
+.topnav{display:flex;gap:18px;margin-left:auto}
+.topnav a{color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:color .15s}
+.topnav a:hover{color:#fff}
+.verbadge{background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.14em;padding:4px 10px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:linear-gradient(90deg,rgba(5,6,8,.78),rgba(5,6,8,.28) 55%,rgba(5,6,8,.45)),url('background2.jpg') center/cover no-repeat;overflow:hidden;padding:36px 28px 32px}
+.hero::before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(0,0,0,.22) 1.2px,transparent 1.6px);background-size:9px 9px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--black)}
+.hero::before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(0,0,0,.22) 1.2px,transparent 1.6px);background-size:9px 9px}
+.hero-inner{max-width:1320px;margin:0 auto;position:relative}
+.kicker{display:flex;align-items:center;gap:10px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase}
+.kicker::before{content:"";width:26px;height:4px;background:var(--black)}
+h1{color:#fff;font-size:clamp(38px,5.2vw,76px);line-height:.92;margin:.12em 0 .1em;letter-spacing:.005em}
+.sub{margin:0;color:rgba(255,255,255,.88);font-size:14px;max-width:560px}
+.syncline{margin:12px 0 0;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.statstrip{display:flex;flex-wrap:wrap;align-items:baseline;margin-top:20px}
+.stat{display:flex;align-items:baseline;gap:8px;padding:4px 24px;border-left:1px solid rgba(255,255,255,.22)}
+.stat:first-child{padding-left:0;border-left:none}
+.stat b{font-family:"Saira Extra Condensed";font-weight:600;font-size:22px;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
+.stat span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.stat.meta b{color:#F4C14D}
+
+/* ---------- controls ---------- */
+.controls{position:sticky;top:46px;z-index:50;background:var(--black);border-bottom:1px solid var(--line);padding:8px 0}
+.controls-inner{max-width:1320px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:0 28px}
+.tabs{display:flex}
+.tab{font-family:"Saira Extra Condensed";font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;
+  background:transparent;color:var(--muted);border:none;padding:9px 18px;transition:all .15s}
+.tab small{opacity:.55;margin-left:6px;font-family:"Saira";font-weight:400}
+.tab:hover{color:#fff}
+.tab.active{background:#fff;color:var(--black)}
+.tab.active small{opacity:.6}
+.searchwrap{flex:1;min-width:200px;position:relative;margin-left:auto}
+.searchwrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--faint);fill:none;stroke-width:2}
+.search{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:9px 12px 9px 36px;font-size:13px;font-family:inherit;outline:none;transition:border-color .15s}
+.search:focus{border-color:var(--red)}
+.search::placeholder{color:var(--faint)}
+.sortsel{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:9px 10px;font-size:13px;font-family:inherit;outline:none}
+
+/* ---------- roster rows ---------- */
+main{max-width:1320px;margin:0 auto;padding:8px 28px 46px}
+.roster{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:46px minmax(220px,1.3fr) 132px repeat(4,minmax(92px,.8fr)) 176px;
+  gap:16px;align-items:center;padding:15px 16px 15px 18px;border-bottom:1px solid var(--line);position:relative;transition:background .15s}
+.row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cc);transition:width .15s}
+.row:hover::before{width:9px}
+.row:hover{background:#121215}
+.row.cmp-on{background:rgba(210,31,60,.08);box-shadow:inset 0 0 0 1px var(--red)}
+.rank{font-family:"Saira Extra Condensed";font-weight:600;font-size:18px;color:var(--faint);text-align:center}
+.rhead{padding-left:14px}
+.rname{font-family:"Saira Extra Condensed";font-weight:600;font-size:19px;letter-spacing:.01em;color:#fff;cursor:pointer;line-height:1.1;display:inline}
+.rname:hover{color:var(--red-hi)}
+.rbadges{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.rline{display:flex;align-items:center;gap:8px}
+.meta-badge{display:inline-flex;align-items:center;gap:4px;color:#F4C14D;font-size:11px;font-weight:500}
+.meta-badge svg{width:10px;height:10px;fill:#F4C14D}
+.rsub{margin:4px 0 0;color:var(--muted);font-size:12px}
+.rs .k{display:block;font-size:11px;color:var(--faint)}
+.rs .v{display:block;font-family:"Saira";font-weight:500;font-size:16px;color:#fff;font-variant-numeric:tabular-nums;line-height:1.3}
+.rs .v small{font-size:11px;color:var(--muted);font-weight:400}
+.ract{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.pill{font-size:11px;font-weight:500}
+.pill.verified{color:var(--good)}
+.pill.unver{color:var(--warn)}
+.btn{background:transparent;border:1px solid var(--line2);color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 13px;transition:all .15s}
+.btn:hover{border-color:var(--red);color:var(--red-hi)}
+.btn.solid{background:var(--red);border-color:var(--red)}
+.qctl{display:flex;gap:8px;margin-bottom:12px}
+.qctl .btn.on{background:var(--red);border-color:var(--red);color:#fff}
+.btn.solid:hover{background:var(--red-hi);border-color:var(--red-hi);color:#fff}
+
+/* ---------- sections & charts ---------- */
+.section{max-width:1320px;margin:0 auto;padding:44px 28px 10px}
+.sec-kick{color:var(--red-hi);font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;margin-bottom:6px}
+.section-head h2{font-size:44px;margin:0;line-height:1}
+.section-head h2 em{font-style:normal;color:var(--red)}
+.hint{color:var(--muted);font-size:13px;margin:8px 0 20px;max-width:780px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:22px}
+.panel h3{margin:0 0 16px;font-size:15px;letter-spacing:.18em;color:var(--muted)}
+.an-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.an-left{display:flex;flex-direction:column;gap:16px}
+@media (max-width:980px){.an-grid{grid-template-columns:1fr}}
+#quad{width:100%;height:420px;display:block;background:var(--black);border:1px solid var(--line)}
+.ranklist{display:flex;flex-direction:column;gap:3px}
+.rk{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;font-size:12px}
+.rk .n{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;letter-spacing:.04em}
+.rk .n .st{color:#F4C14D}
+.rk .t{height:12px;background:var(--panel2)}
+.rk .f{height:100%;background:var(--cc)}
+.rk .v{text-align:right;font-family:"Saira Extra Condensed";font-weight:700;font-size:15px;color:#fff}
+.rkgroup{margin:14px 0 6px;font-family:"Saira Extra Condensed";font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--cc)}
+.legend{display:flex;gap:18px;margin-top:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.lg{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:10px;height:10px}
+#tip{position:fixed;z-index:90;background:var(--black);border:1px solid var(--red);padding:8px 12px;font-size:12px;pointer-events:none;display:none}
+#tip b{color:var(--red-hi)}
+
+/* ---------- diff ---------- */
+.diff-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.diff-out{overflow-x:auto}
+table.dt{width:100%;border-collapse:collapse;font-size:13px}
+table.dt th{text-align:left;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);
+  padding:9px 12px;background:var(--black);border-bottom:2px solid var(--red)}
+table.dt td{padding:8px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+table.dt tr:hover td{background:#121215}
+.cls-dot{display:inline-block;width:8px;height:8px;margin-right:9px;vertical-align:middle}
+.up{color:var(--good)} .down{color:var(--bad)}
+td.chg.good{color:var(--good);font-weight:700} td.chg.bad{color:var(--bad)}
+.summary{font-size:13px;color:var(--muted);margin:0 0 12px}
+.summary b{color:#fff}
+
+/* ---------- tray / modal ---------- */
+.tray{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;display:flex;gap:10px;align-items:center;
+  background:var(--black);border:1px solid var(--red);padding:10px 16px;box-shadow:0 14px 44px rgba(0,0,0,.7)}
+.tray[hidden]{display:none}
+#tray-chips{display:flex;gap:8px;overflow-x:auto;max-width:56vw}
+.tray .chip{padding:5px 12px;color:#fff;border:1px solid var(--red);background:rgba(210,31,60,.14)}
+.tray button{background:transparent;border:1px solid var(--line2);color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 13px}
+.tray button:hover{color:#fff}
+.tray .go{background:var(--red);border-color:var(--red);color:#fff}
+.tray .go:disabled{opacity:.4;cursor:not-allowed}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.82)}
+.modal.open{display:flex}
+.modal-panel{position:relative;background:var(--panel);border:1px solid var(--line2);max-width:880px;width:100%;
+  max-height:86vh;overflow:auto;padding:28px 30px;box-shadow:0 30px 90px rgba(0,0,0,.85)}
+.modal-panel::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--red)}
+.modal-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.modal-head .wname{font-size:28px}
+.close-x{margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--muted);width:32px;height:32px;font-size:15px}
+.close-x:hover{color:#fff;border-color:var(--red)}
+table.ft,table.ct{width:100%;border-collapse:collapse;font-size:13px}
+table.ft td,table.ct td{padding:7px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+table.ft td:first-child,table.ct td:first-child{color:var(--muted)}
+table.ct th:not(:first-child),table.ct td:not(:first-child){text-align:right}
+table.ct td.win{color:var(--good);font-weight:700}
+.notes{margin-top:14px;padding:12px 16px;background:var(--black);border-left:3px solid var(--red);color:var(--muted);font-size:13px}
+.upd{margin-top:10px;font-size:11px;color:var(--faint);letter-spacing:.08em}
+
+/* ---------- footer ---------- */
+footer{max-width:1320px;margin:0 auto;padding:0 28px 90px}
+.foot-bar{height:4px;background:var(--red);margin:44px -28px 0}
+footer h3{font-size:16px;letter-spacing:.2em;color:#fff;margin:28px 0 12px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 30px}
+.gloss div{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.gloss b{color:#fff}
+.src{font-size:13px;color:var(--faint)}
+
+@media (max-width:900px){
+  .row{grid-template-columns:minmax(180px,1fr) 120px repeat(2,minmax(84px,.8fr));row-gap:10px}
+  .rank{display:none}.ract{grid-column:2/-1;justify-content:flex-start}
 }
-h1,h2,h3,.wname{font-family:"Rajdhani",sans-serif}
-
-/* hero */
-.hero{position:relative;padding:44px 28px 30px;overflow:hidden}
-.hero-inner{max-width:1200px;margin:0 auto;position:relative}
-.kicker{font-family:"Rajdhani";letter-spacing:.28em;font-size:12px;color:var(--muted);text-transform:uppercase}
-h1{font-size:44px;font-weight:700;margin:.15em 0 .1em;letter-spacing:.06em;text-transform:uppercase}
-h1 span{color:var(--accent)}
-.sub{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
-.ver{display:inline-block;margin-left:10px;padding:2px 10px;border:1px solid var(--line);border-radius:4px;color:var(--text);font-size:11px;letter-spacing:.12em;background:var(--panel)}
-.sync{margin-top:8px;font-size:11px;color:var(--muted)}
-
-/* controls */
-.controls{position:sticky;top:0;z-index:5;background:rgba(11,13,18,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px 0}
-.controls-inner{max-width:1200px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:0 28px}
-.tabs{display:flex;gap:6px}
-.tab{font-family:"Rajdhani";font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:7px 14px;cursor:pointer}
-.tab small{opacity:.6;margin-left:4px}
-.tab.active{color:var(--text);border-color:var(--accent)}
-.tab.active small{color:var(--accent);opacity:1}
-.search{flex:1;min-width:200px;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--text);padding:8px 12px;font-size:13px}
-.search::placeholder{color:var(--muted)}
-.sortsel{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px}
-
-/* grid & cards */
-main{max-width:1200px;margin:0 auto;padding:26px 28px 40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;position:relative;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-2px);border-color:#3a4157}
-.card.cmp-on{border-color:var(--gold)}
-.card-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.wname{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:19px}
-.wtype{font-size:12px;color:var(--muted);margin-left:auto}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:-1px}
-.d-light{background:var(--light)} .d-medium{background:var(--medium)} .d-heavy{background:var(--heavy)}
-.meta-badge{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.08em}
-.pill{font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid}
-.pill.verified{color:var(--green);border-color:rgba(61,220,132,.4)}
-.pill.unver{color:var(--amber);border-color:rgba(255,180,84,.4)}
-.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 16px}
-.stat{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed #232736;padding-bottom:5px}
-.stat .k{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.stat .v{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
-.row-actions{display:flex;gap:8px;margin-top:12px}
-.btn{font-family:"Rajdhani";font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
-.btn:hover{color:var(--text)}
-details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
-summary{cursor:pointer;font-size:12px;color:var(--muted);font-weight:500;list-style:none}
-summary::-webkit-search-decoration{display:none}
-table.full{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}
-table.full th{color:var(--muted);font-size:12px;font-weight:600;text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}
-table.full td{padding:4px 6px;border-bottom:1px solid #1d2130}
-table.full td:last-child{font-family:Inter,system-ui,sans-serif;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-.notes{margin-top:10px;font-size:13px;line-height:1.5;color:var(--muted);background:var(--panel2);border-left:3px solid var(--accent);padding:8px 10px;border-radius:0 6px 6px 0}
-.upd{margin-top:8px;font-size:11px;color:var(--muted)}
-
-/* analytics */
-.section{max-width:1200px;margin:0 auto;padding:34px 28px;border-top:1px solid var(--line)}
-.section h2{font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--text);margin:0 0 6px}
-.section .hint{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 16px}
-.panel-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;position:relative}
-#scatter{width:100%;height:430px;display:block;border-radius:8px}
-@media (max-width:800px){#scatter{height:340px}}
-@media (max-width:480px){#scatter{height:300px}}
-.tip{position:fixed;pointer-events:none;background:var(--panel2);border:1px solid var(--line);padding:6px 10px;border-radius:6px;font-size:12px;display:none;z-index:40;max-width:260px}
-.bars-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-@media (max-width:800px){.bars-wrap{grid-template-columns:1fr}}
-.bgroup{margin-top:14px}
-.bgroup h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.brow{display:flex;align-items:center;gap:10px;margin:4px 0}
-.bname{flex:0 1 auto;min-width:90px;max-width:180px;font-size:12px;font-family:Inter,system-ui,sans-serif;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.btrack{flex:1;background:#1d2130;height:10px;border-radius:5px;overflow:hidden}
-.bfill{height:100%;border-radius:5px;width:0}
-.bval{width:64px;text-align:right;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
-
-/* diff */
-.diff-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.diff-out{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px}
-table.diff{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
-table.diff th{color:var(--muted);font-size:12px;font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
-table.diff td{padding:5px 8px;border-bottom:1px solid #1d2130}
-.chg{color:var(--green);font-weight:600}
-.up{color:var(--green)} .down{color:#ff7a7a}
-.diff .added td{color:var(--green);font-style:italic}
-.diff .removed td{color:#ff7a7a;font-style:italic}
-
-/* compare tray */
-.tray{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:20;background:var(--panel2);border:1px solid var(--gold);border-radius:10px;padding:10px 16px;display:none;gap:12px;align-items:center}
-.tray.show{display:flex}
-.tray .chip{font-family:"Rajdhani";font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
-.tray button{font-size:12px;background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
-.tray .go{color:var(--text)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.tray button:disabled{opacity:.4;cursor:not-allowed}
-.tray-hint{font-size:11px;color:var(--amber);letter-spacing:.06em}
-#tray-chips{display:flex;gap:8px;overflow-x:auto;max-width:60vw;padding-bottom:2px}
-@media (max-width:600px){#tray-chips{max-width:100%}.tray{left:8px;right:8px;transform:none;flex-wrap:wrap;justify-content:center}}
-
-/* modal */
-.modal{position:fixed;inset:0;z-index:30;background:rgba(5,7,10,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px}
-.modal.show{display:flex}
-.modal-panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;max-width:860px;width:100%;max-height:85vh;overflow:auto;padding:22px 24px}
-.modal-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.modal-head .wname{font-size:22px}
-.close-x{margin-left:auto;background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;width:34px;height:34px;cursor:pointer;font-size:16px}
-table.cmp{width:100%;border-collapse:collapse;font-size:13px}
-table.cmp th,table.cmp td{padding:7px 12px;border-bottom:1px solid #1d2130;text-align:left}
-table.cmp thead th{font-size:12px;font-weight:600;color:var(--muted)}
-table.cmp td:last-child,table.cmp th:nth-child(3){text-align:right;font-family:Inter,system-ui,sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
-.good{color:var(--green)} .bad{color:#ff7a7a}
-
-/* skip link + focus */
-.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--accent);color:#fff;font-family:"Rajdhani";font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 18px;border-radius:0 0 8px 0}
-.skip-link:focus{left:0;outline:2px solid #fff;outline-offset:2px}
-*:focus-visible{outline:2px solid var(--light);outline-offset:2px;border-radius:4px}
-
-/* hero stat strip */
-.statstrip{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.statstrip .chip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.statstrip .chip b{color:var(--text);font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:14px;margin-right:6px;font-variant-numeric:tabular-nums}
-
-/* section nav */
-.section-nav{flex-basis:100%;display:flex;gap:6px;padding-bottom:2px}
-.section-nav a{font-family:"Rajdhani";font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:6px;border:1px solid transparent}
-.section-nav a:hover{color:var(--text);border-color:var(--line)}
-.section-nav a.active{color:var(--text);border-color:var(--accent);background:var(--panel)}
-
-/* scatter legend */
-.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:12px;color:var(--muted)}
-.legend .lg{display:inline-flex;align-items:center;gap:6px}
-.legend .swatch{width:10px;height:10px;border-radius:50%;display:inline-block}
-.legend .ring{width:12px;height:12px;border-radius:50%;border:2px solid var(--gold);display:inline-block}
-
-/* footer */
-footer{border-top:1px solid var(--line);padding:26px 28px 40px;max-width:1200px;margin:0 auto;color:var(--muted);font-size:12px}
-footer h3{color:var(--text);font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin:18px 0 8px}
-.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 24px}
-.gloss div{padding:3px 0;border-bottom:1px solid #1d2130}
-.gloss b{color:var(--text)}
-.src a{color:var(--accent);text-decoration:none}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes slideup{from{opacity:0;transform:translate(-50%,26px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero .kicker{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation:rise .6s cubic-bezier(.2,.7,.2,1) .08s both}
+.hero .sub{animation:rise .6s cubic-bezier(.2,.7,.2,1) .16s both}
+.hero .statstrip{animation:rise .6s cubic-bezier(.2,.7,.2,1) .24s both}
+.row{animation:rise .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*35ms)}
+.rk .f{transform-origin:left;animation:growx .7s cubic-bezier(.2,.7,.2,1) both}
+.tray:not([hidden]){animation:slideup .3s cubic-bezier(.2,.7,.2,1) both}
+.modal.open .modal-panel{animation:pop .25s cubic-bezier(.2,.7,.2,1) both}
+.btn:active{transform:scale(.96)}
+.section.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.section.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="hero">
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="#top"><img src="finals_logo.png" alt="The Finals"></a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#main">Datasheet</a><a href="#analytics">Analytics</a><a href="#diff">Version diff</a><a href="#glossary">Glossary</a>
+    </nav>
+    <span class="verbadge" id="verbadge">…</span>
+  </div>
+</div>
+
+<header class="hero" id="top">
   <div class="hero-inner">
     <div class="kicker">Community Stats Reference</div>
-    <h1>The <span>Finals</span></h1>
-    <p class="sub">Weapon datasheet<span class="ver" id="verbadge">…</span></p>
-    <p class="sync" id="sync">Loading…</p>
+    <h1>Weapon<br>Datasheet</h1>
+    <p class="sub">Every weapon stat from the official datasheet: TTK, DPS, reloads and damage dropoff, plus analytics, version diffing and side-by-side compare.</p>
+    <p class="syncline" id="sync">Loading…</p>
     <div class="statstrip" id="statstrip"></div>
   </div>
 </header>
 
 <div class="controls">
   <div class="controls-inner">
-    <nav class="section-nav" aria-label="Sections">
-      <a href="#main" data-sec="weapons">Weapons</a>
-      <a href="#analytics" data-sec="analytics">Analytics</a>
-      <a href="#diff" data-sec="diff">Diff</a>
-    </nav>
     <div class="tabs" id="tabs"></div>
-    <input class="search" id="q" type="search" placeholder="Search weapon…" autocomplete="off" aria-label="Search weapons">
+    <div class="searchwrap">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input class="search" id="q" type="search" placeholder="Search weapon…" autocomplete="off" aria-label="Search weapons">
+    </div>
     <select class="sortsel" id="sort" aria-label="Sort weapons">
-      <option value="name">Sort: Name</option>
-      <option value="dps_body">Sort: DPS (body)</option>
-      <option value="dpm_body">Sort: DPM (body)</option>
-      <option value="rpm">Sort: RPM</option>
-      <option value="ttk">Sort: Time-to-kill</option>
-      <option value="rt_tactical">Sort: Reload time</option>
+      <option value="rank">DPS</option>
+      <option value="name">Name A–Z</option>
+      <option value="cls">Class</option>
+      <option value="ttk">TTK vs own class ↑</option>
+      <option value="rpm">RPM ↓</option>
     </select>
   </div>
 </div>
 
-<main id="main"><div class="grid" id="grid"></div></main>
+<main id="main"><div class="roster" id="roster"></div></main>
 
 <section class="section" id="analytics">
-  <h2>Analytics</h2>
-  <p class="hint">Efficiency view: time-to-kill (body) × damage-per-second. Pick which class to compare against. Click a point to add it to the compare tray.</p>
-  <div style="margin-bottom:10px;display:flex;gap:8px;align-items:center">
-    <label for="vscls" style="font-size:12px;color:var(--muted)">TTK vs:</label>
-    <select id="vscls" style="background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:12px">
-      <option value="own">Own class</option>
-      <option value="light">Light</option>
-      <option value="medium">Medium</option>
-      <option value="heavy">Heavy</option>
-    </select>
-  </div>
-  <div class="panel-box">
-    <canvas id="scatter" role="img" aria-label="Scatter plot of time-to-kill versus damage per second, points colored by weapon class with a gold ring for meta weapons"></canvas>
-    <div class="legend" id="scatter-legend">
-      <span class="lg"><span class="swatch" style="background:var(--light)"></span>Light</span>
-      <span class="lg"><span class="swatch" style="background:var(--medium)"></span>Medium</span>
-      <span class="lg"><span class="swatch" style="background:var(--heavy)"></span>Heavy</span>
-      <span class="lg"><span class="ring"></span>Meta (⭐)</span>
+  <div class="sec-kick">The Finals | Analytics</div>
+  <div class="section-head"><h2>Efficiency <em>Quadrant</em> &amp; Damage per Magazine</h2></div>
+  <p class="hint">Left: damage-per-magazine × time-to-kill (target class selectable: light / medium / heavy / own; heavy by default), split into quadrants; top-right is the sweet spot, with heavy weapons ranked beneath it. Right: light and medium ranked by damage per magazine. All magazine bars share one scale across panels; weapons without a magazine (throwing knives, bows, SA1216, ARN-220) are omitted. Click a point or row to add it to the compare tray.</p>
+  <div class="an-grid">
+    <div class="an-left">
+    <div class="panel">
+      <div class="qctl" role="group" aria-label="Time-to-kill axis">
+        <button class="btn" id="y-light" type="button">vs Light</button>
+        <button class="btn" id="y-med" type="button">vs Medium</button>
+        <button class="btn on" id="y-heavy" type="button">vs Heavy</button>
+        <button class="btn" id="y-own" type="button">vs own class</button>
+      </div>
+      <canvas id="quad" role="img" aria-label="Quadrant scatter of time-to-kill versus damage per second"></canvas>
+      <div class="legend">
+        <span class="lg"><span class="swatch" style="background:var(--c-light)"></span>Light</span>
+        <span class="lg"><span class="swatch" style="background:var(--c-medium)"></span>Medium</span>
+        <span class="lg"><span class="swatch" style="background:var(--c-heavy)"></span>Heavy</span>
+        <span class="lg"><span class="swatch" style="background:transparent;border:2px solid #F4C14D"></span>Meta (⭐)</span>
+      </div>
     </div>
+    <div class="panel"><h3>Damage per magazine: Heavy</h3><div class="ranklist" id="ranklist-heavy"></div></div>
+    </div>
+    <div class="panel"><h3>Damage per magazine</h3><div class="ranklist" id="ranklist"></div></div>
   </div>
-  <div class="bars-wrap">
-    <div class="panel-box" id="bars-dpm"><h3 style="margin-top:0">Damage per magazine</h3><div class="bars"></div></div>
-    <div class="panel-box" id="bars-rt"><h3 style="margin-top:0">Tactical reload time (s) - lower is better</h3><div class="bars"></div></div>
-  </div>
+  <div class="panel" style="margin-top:16px"><h3>Tactical reload (s): lower is better</h3><div class="ranklist" id="reloadlist"></div></div>
 </section>
 
 <section class="section" id="diff">
-  <h2>Patch Diff</h2>
-  <p class="hint">Compare weapon stats between two version snapshots. New snapshots are captured when the live sheet reports a new version (updates run manually).</p>
-  <div class="diff-controls">
-    <select class="sortsel" id="diff-a" aria-label="Version A"></select><span style="color:var(--muted)">vs</span>
-    <select class="sortsel" id="diff-b" aria-label="Version B"></select>
-    <button class="btn primary" id="diff-go">Show diff</button>
+  <div class="sec-kick">The Finals | Patches</div>
+  <div class="section-head"><h2>Version <em>Diff</em></h2></div>
+  <p class="hint">Stat changes between two snapshot versions. New snapshots are captured when the live sheet reports a new version.</p>
+  <div class="panel">
+    <div class="diff-controls">
+      <select class="sortsel" id="diff-a" aria-label="Version A"></select>
+      <span style="color:var(--faint);font-size:12px;letter-spacing:.1em">VS</span>
+      <select class="sortsel" id="diff-b" aria-label="Version B"></select>
+      <button class="btn solid" id="diff-go" style="margin-left:6px">Show diff</button>
+      <input class="search" id="diff-q" type="search" placeholder="Filter weapon or field…" autocomplete="off" aria-label="Filter diff" style="flex:1;min-width:180px;margin-left:auto">
+      <button class="btn" id="diff-more" hidden>Show all</button>
+    </div>
+    <div class="diff-out" id="diff-out"></div>
   </div>
-  <div class="diff-out" id="diff-out">Select two versions to compare.</div>
 </section>
 
-<div class="tray" id="tray" role="region" aria-label="Compare tray">
+<div class="tray" id="tray" role="region" aria-label="Compare tray" hidden>
   <span id="tray-chips"></span>
-  <span class="tray-hint" id="tray-hint" hidden></span>
   <button id="tray-clear">Clear</button>
   <button class="go" id="tray-go" disabled>Compare</button>
 </div>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-panel" id="modal-panel"></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-panel" id="modal-panel"></div></div>
+<div id="tip"></div>
 
-<footer>
+<footer id="glossary">
+  <div class="foot-bar"></div>
   <h3>Glossary</h3>
   <div class="gloss">
-    <div><b>DD*</b> - Damage Dropoff</div>
-    <div><b>DPM*</b> - Damage Per Magazine</div>
-    <div><b>RT*</b> - Reload Time</div>
-    <div><b>RPM*</b> - Rate (of fire) per minute</div>
-    <div><b>DPS*</b> - Damage per second, sustained (for burst weapons, accounts for burst delay)</div>
-    <div><b>⭐</b> - Current meta in high elo</div>
-    <div><b>⭐?</b> - Meta status shifted in a recent patch; under re-evaluation by Krome</div>
+    <div><b>DD</b>: Damage Dropoff</div>
+    <div><b>DPM</b>: Damage Per Magazine</div>
+    <div><b>RT</b>: Reload Time</div>
+    <div><b>RPM</b>: Rate (of fire) per minute</div>
+    <div><b>DPS</b>: Damage per second, sustained (burst weapons account for burst delay)</div>
+    <div><b>TTK / STK</b>: Time / Shots to Kill</div>
+    <div><b>⭐</b>: Current meta in high elo</div>
+    <div><b>⭐?</b>: Meta status shifted in a recent patch; under re-evaluation</div>
   </div>
   <h3>Sources</h3>
   <div class="src">Krome's Weapon Data Sheet · <a href="https://docs.google.com/spreadsheets/d/1CAlLb9ebPWtXdsRKocSeIddDGa4xy5Hn3pzz4poGpD0" target="_blank">The Finals Wiki</a> · The Finals Patchnotes · Zafferman's Weapon Master Sheet</div>
-  <p style="margin-top:18px">TTK figures do not account for projectile travel time where noted in weapon entries.</p>
+  <p style="margin-top:16px;font-size:12px;color:var(--faint)">TTK figures do not account for projectile travel time where noted in weapon entries.</p>
 </footer>
 
 <script>
-function latestVer(){ const ks=[...VERSIONS].sort(cmpVersions); return ks[ks.length-1]; }
-const _verCache = {};
-function cmpVersions(a,b){ const pa=a.split("."), pb=b.split("."); for(let i=0;i<3;i++){ if((pa[i]||0)!==(pb[i]||0)) return (pa[i]||0)-(pb[i]||0);} return 0; }
-async function getVersion(v){ const top=[...VERSIONS].sort(cmpVersions).slice(-1)[0]; if (v===top) return LATEST; if (_verCache[v]) return _verCache[v]; const r=await fetch("snapshots/ver-"+v+".json"); if(!r.ok) throw new Error("missing "+v); const d=await r.json(); _verCache[v]=d; return d; }
-const VERSIONS = ["12.3.0", "12.7.0"];
-let LATEST = [{"cls": "light", "name": "93R", "meta": true, "type": "Handgun", "firing_mode": "Burst", "dmg_body": 25, "dmg_head": 37.5, "dmg_env": 7, "rpm": 1000, "mag": 27, "rt_tactical": 1.45, "rt_empty": 1.75, "dd_min": 30, "dd_max": 37.5, "dd_mod": 50, "burst_shots": 3, "burst_delay": 0.275, "dpm_body": 675, "dpm_head": 1012.5, "dps_body": 416.67, "dps_head": 625, "ttk_b_light": 0.91, "stk_b_light": 7, "acc_b_light": 25.93, "ttk_h_light": 0.52, "stk_h_light": 5, "acc_h_light": 17.28, "ttk_b_med": 1.37, "stk_b_med": 10, "acc_b_med": 37.04, "ttk_h_med": 0.91, "stk_h_med": 7, "acc_h_med": 24.69, "ttk_b_heavy": 1.82, "stk_b_heavy": 13, "acc_b_heavy": 48.15, "ttk_h_heavy": 1.03, "stk_h_heavy": 9, "acc_h_heavy": 32.1, "last_update": "Ver. 12.7.0", "status": "Under Verification", "notes": "", "meta_pending": true}, {"cls": "light", "name": "ARN-220", "meta": true, "type": "Assault Riffle", "firing_mode": "Automatic", "dmg_body": 17, "dmg_head": 25.5, "dmg_env": 3.5, "rpm": 750, "mag": null, "rt_tactical": 2.45, "rt_empty": null, "dd_min": 37.5, "dd_max": 45, "dd_mod": 72, "burst_shots": null, "burst_delay": null, "dpm_body": null, "dpm_head": null, "dps_body": 212.5, "dps_head": 318.75, "ttk_b_light": 0.8, "stk_b_light": 11, "acc_b_light": 34.31, "ttk_h_light": 0.48, "stk_h_light": 7, "acc_h_light": 22.88, "ttk_b_med": 1.12, "stk_b_med": 15, "acc_b_med": 49.02, "ttk_h_med": 0.72, "stk_h_med": 10, "acc_h_med": 32.68, "ttk_b_heavy": 1.52, "stk_b_heavy": 20, "acc_b_heavy": 63.73, "ttk_h_heavy": 0.96, "stk_h_heavy": 13, "acc_h_heavy": 42.48, "last_update": "Ver. 11.6.0", "status": "Verified", "notes": "Quick reload triggers when you have emptied a magazine, and when you have a \"quick magazine\" available (indicated by the bars near your ammo count). Otherwise, a normal reload will occur. REQ ACC is only taking into account first charger (not the full magazine)", "meta_pending": false}, {"cls": "light", "name": "LH1", "meta": false, "type": "Marksman Riffle", "firing_mode": "Single", "dmg_body": 42, "dmg_head": 84, "dmg_env": 14, "rpm": 280, "mag": 15, "rt_tactical": 1.95, "rt_empty": 2.85, "dd_min": 35, "dd_max": 45, "dd_mod": 72, "burst_shots": null, "burst_delay": null, "dpm_body": 630, "dpm_head": 1260, "dps_body": 196, "dps_head": 392, "ttk_b_light": 0.86, "stk_b_light": 5, "acc_b_light": 27.78, "ttk_h_light": 0.43, "stk_h_light": 3, "acc_h_light": 13.89, "ttk_b_med": 1.07, "stk_b_med": 6, "acc_b_med": 39.68, "ttk_h_med": 0.43, "stk_h_med": 3, "acc_h_med": 19.84, "ttk_b_heavy": 1.5, "stk_b_heavy": 8, "acc_b_heavy": 51.59, "ttk_h_heavy": 0.64, "stk_h_heavy": 4, "acc_h_heavy": 25.79, "last_update": "Ver. 12.7.0", "status": "Verified", "notes": "", "meta_pending": false}, {"cls": "light", "name": "M11", "meta": true, "type": "SMG", "firing_mode": "Automatic", "dmg_body": 16, "dmg_head": 24, "dmg_env": 5, "rpm": 1000, "mag": 40, "rt_tactical": 1.55, "rt_empty": 1.85, "dd_min": 10, "dd_max": 20, "dd_mod": 45, "burst_shots": null, "burst_delay": null, "dpm_body": 640, "dpm_head": 960, "dps_body": 266.67, "dps_head": 400, "ttk_b_light": 0.6, "stk_b_light": 11, "acc_b_light": 27.34, "ttk_h_light": 0.42, "stk_h_light": 8, "acc_h_light": 18.23, "ttk_b_med": 0.9, "stk_b_med": 16, "acc_b_med": 39.06, "ttk_h_med": 0.6, "stk_h_med": 11, "acc_h_med": 26.04, "ttk_b_heavy": 1.2, "stk_b_heavy": 21, "acc_b_heavy": 50.78, "ttk_h_heavy": 0.78, "stk_h_heavy": 14, "acc_h_heavy": 33.85, "last_update": "Ver. 11.6.0", "status": "Verified", "notes": "Recoil & Bullet dispersion (ADS + Hipfire) is increased since update ver. 11.6.0", "meta_pending": false}, {"cls": "light", "name": "M26 MATTER", "meta": false, "type": "Shotgun", "firing_mode": "Single", "dmg_body": 121, "dmg_head": null, "dmg_env": 99, "rpm": 85, "mag": 8, "rt_tactical": 2.05, "rt_empty": 2.45, "dd_min": 15, "dd_max": 25, "dd_mod": 64, "burst_shots": null, "burst_delay": null, "dpm_body": 968, "dpm_head": null, "dps_body": 171.42, "dps_head": null, "ttk_b_light": 0.71, "stk_b_light": 2, "acc_b_light": 18.08, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 1.41, "stk_b_med": 3, "acc_b_med": 25.83, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 1.41, "stk_b_heavy": 3, "acc_b_heavy": 33.57, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 10.6.0", "status": "Verified", "notes": "", "meta_pending": false}, {"cls": "light", "name": "RECURVE BOW (UNCHARGED)", "meta": false, "type": "Marksman Riffle", "firing_mode": "Single", "dmg_body": 60, "dmg_head": 90, "dmg_env": 12.125, "rpm": 78, "mag": null, "rt_tactical": null, "rt_empty": null, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": null, "burst_delay": null, "dpm_body": null, "dpm_head": null, "dps_body": 78, "dps_head": 117, "ttk_b_light": 1.54, "stk_b_light": 3, "acc_b_light": null, "ttk_h_light": 0.77, "stk_h_light": 2, "acc_h_light": null, "ttk_b_med": 3.08, "stk_b_med": 5, "acc_b_med": null, "ttk_h_med": 1.54, "stk_h_med": 3, "acc_h_med": null, "ttk_b_heavy": 3.85, "stk_b_heavy": 6, "acc_b_heavy": null, "ttk_h_heavy": 2.31, "stk_h_heavy": 4, "acc_h_heavy": null, "last_update": "Ver. 11.6.0", "status": "Verified", "notes": "Takes ~160ms to fire the 1st shot. TTK does not account for projectile travel time. Rate of fire overall is 103 RPM. Minimum draw time is 0.08s.", "meta_pending": false}, {"cls": "light", "name": "RECURVE BOW (CHARGED)", "meta": false, "type": "Marksman Riffle", "firing_mode": "Single", "dmg_body": 126, "dmg_head": 189, "dmg_env": 25, "rpm": 48, "mag": null, "rt_tactical": null, "rt_empty": null, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": null, "burst_delay": null, "dpm_body": null, "dpm_head": null, "dps_body": 100.8, "dps_head": 151.2, "ttk_b_light": 1.25, "stk_b_light": 2, "acc_b_light": null, "ttk_h_light": 0, "stk_h_light": 1, "acc_h_light": null, "ttk_b_med": 1.25, "stk_b_med": 2, "acc_b_med": null, "ttk_h_med": 1.25, "stk_h_med": 2, "acc_h_med": null, "ttk_b_heavy": 2.5, "stk_b_heavy": 3, "acc_b_heavy": null, "ttk_h_heavy": 1.25, "stk_h_heavy": 2, "acc_h_heavy": null, "last_update": "Ver. 11.6.0", "status": "Verified", "notes": "Takes ~640ms to charge a shot.  TTK does not account for projectile travel time.  Damage increases from 60 to 126 (continuously) based on how long this weapon was charged.", "meta_pending": false}, {"cls": "light", "name": "SH1900", "meta": false, "type": "Shotgun", "firing_mode": "Single", "dmg_body": 180, "dmg_head": null, "dmg_env": 90, "rpm": 80, "mag": 2, "rt_tactical": 2.2, "rt_empty": 2.6, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": null, "burst_delay": null, "dpm_body": 360, "dpm_head": null, "dps_body": 240, "dps_head": null, "ttk_b_light": 0, "stk_b_light": 1, "acc_b_light": 48.61, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 0.75, "stk_b_med": 2, "acc_b_med": 69.44, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 0.75, "stk_b_heavy": 2, "acc_b_heavy": 90.28, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 10.0.0", "status": "Verified", "notes": "Damage per bullet is 12*15 = 180 damage.", "meta_pending": false}, {"cls": "light", "name": "SR-84", "meta": true, "type": "Marksman Riffle", "firing_mode": "Single", "dmg_body": 130, "dmg_head": 227.5, "dmg_env": 27, "rpm": 40, "mag": 6, "rt_tactical": 1.95, "rt_empty": 3.35, "dd_min": 80, "dd_max": 100, "dd_mod": 75, "burst_shots": null, "burst_delay": null, "dpm_body": 780, "dpm_head": 1365, "dps_body": 86.67, "dps_head": 151.67, "ttk_b_light": 1.5, "stk_b_light": 2, "acc_b_light": 22.44, "ttk_h_light": 0, "stk_h_light": 1, "acc_h_light": 12.82, "ttk_b_med": 1.5, "stk_b_med": 2, "acc_b_med": 32.05, "ttk_h_med": 1.5, "stk_h_med": 2, "acc_h_med": 18.32, "ttk_b_heavy": 3, "stk_b_heavy": 3, "acc_b_heavy": 41.67, "ttk_h_heavy": 1.5, "stk_h_heavy": 2, "acc_h_heavy": 23.81, "last_update": "Ver. 12.7.0", "status": "Verified", "notes": "Bullets are hitscan up until 40m, and then converted into projectiles afterwards. Air drag on the projectile is 0.08. Initial projectile velocity is 240 m/s. Gravity multiplier on the projectile is 0.55. Scope glint view angle is 60\u00b0.", "meta_pending": true}, {"cls": "light", "name": "THROWING KNIVES", "meta": false, "type": "Miscellaneous", "firing_mode": "Automatic/Burst", "dmg_body": 60, "dmg_head": 90, "dmg_env": 20, "rpm": 545.45, "mag": null, "rt_tactical": null, "rt_empty": null, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": 2, "burst_delay": 0.59, "dpm_body": null, "dpm_head": null, "dps_body": 545.45, "dps_head": 818.18, "ttk_b_light": 0.81, "stk_b_light": 3, "acc_b_light": null, "ttk_h_light": 0.11, "stk_h_light": 2, "acc_h_light": null, "ttk_b_med": 1.62, "stk_b_med": 5, "acc_b_med": null, "ttk_h_med": 0.81, "stk_h_med": 3, "acc_h_med": null, "ttk_b_heavy": 1.73, "stk_b_heavy": 6, "acc_b_heavy": null, "ttk_h_heavy": 0.92, "stk_h_heavy": 4, "acc_h_heavy": null, "last_update": "Ver. 4.0.0", "status": "Under Verification", "notes": "TTK does not account for projectile travel time, or the initial delay when throwing the knives.  It represents more of a \"time-to-death\" calculation, if anything.", "meta_pending": false}, {"cls": "light", "name": "THROWING KNIVES (ALT.)", "meta": false, "type": "Miscellaneous", "firing_mode": "Single", "dmg_body": 140, "dmg_head": 210, "dmg_env": 40, "rpm": 27.7, "mag": null, "rt_tactical": null, "rt_empty": null, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": null, "burst_delay": null, "dpm_body": null, "dpm_head": null, "dps_body": 64.63, "dps_head": 96.95, "ttk_b_light": 2.17, "stk_b_light": 2, "acc_b_light": null, "ttk_h_light": 0, "stk_h_light": 1, "acc_h_light": null, "ttk_b_med": 2.17, "stk_b_med": 2, "acc_b_med": null, "ttk_h_med": 2.17, "stk_h_med": 2, "acc_h_med": null, "ttk_b_heavy": 4.33, "stk_b_heavy": 3, "acc_b_heavy": null, "ttk_h_heavy": 2.17, "stk_h_heavy": 2, "acc_h_heavy": null, "last_update": "Ver. 4.0.0", "status": "Verified", "notes": "TTK does not account for projectile travel time, or the initial delay when throwing the knives.  It represents more of a \"time-to-death\" calculation, if anything.", "meta_pending": false}, {"cls": "light", "name": "V9S", "meta": true, "type": "Handgun", "firing_mode": "Single", "dmg_body": 38, "dmg_head": 57, "dmg_env": 8, "rpm": 360, "mag": 18, "rt_tactical": 1.25, "rt_empty": 1.5, "dd_min": 15, "dd_max": 20, "dd_mod": 65, "burst_shots": null, "burst_delay": null, "dpm_body": 684, "dpm_head": 1026, "dps_body": 228, "dps_head": 342, "ttk_b_light": 0.67, "stk_b_light": 5, "acc_b_light": 25.58, "ttk_h_light": 0.5, "stk_h_light": 4, "acc_h_light": 17.06, "ttk_b_med": 1, "stk_b_med": 7, "acc_b_med": 36.55, "ttk_h_med": 0.67, "stk_h_med": 5, "acc_h_med": 24.37, "ttk_b_heavy": 1.33, "stk_b_heavy": 9, "acc_b_heavy": 47.51, "ttk_h_heavy": 0.83, "stk_h_heavy": 6, "acc_h_heavy": 31.68, "last_update": "Ver. 10.6.0", "status": "Verified", "notes": "", "meta_pending": false}, {"cls": "light", "name": "XP-54", "meta": true, "type": "SMG", "firing_mode": "Automatic", "dmg_body": 16, "dmg_head": 24, "dmg_env": 8, "rpm": 880, "mag": 34, "rt_tactical": 2.25, "rt_empty": 2.5, "dd_min": 22.5, "dd_max": 32.5, "dd_mod": 52, "burst_shots": null, "burst_delay": null, "dpm_body": 544, "dpm_head": 816, "dps_body": 234.67, "dps_head": 352, "ttk_b_light": 0.68, "stk_b_light": 11, "acc_b_light": 32.17, "ttk_h_light": 0.48, "stk_h_light": 8, "acc_h_light": 21.45, "ttk_b_med": 1.02, "stk_b_med": 16, "acc_b_med": 45.96, "ttk_h_med": 0.68, "stk_h_med": 11, "acc_h_med": 30.64, "ttk_b_heavy": 1.36, "stk_b_heavy": 21, "acc_b_heavy": 59.74, "ttk_h_heavy": 0.89, "stk_h_heavy": 14, "acc_h_heavy": 39.83, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": "", "meta_pending": false}, {"cls": "medium", "name": "AKM", "meta": false, "type": "Assault Riffle", "firing_mode": "Automatic", "dmg_body": 21, "dmg_head": 31.5, "dmg_env": 10, "rpm": 600, "mag": 36, "rt_tactical": 2.35, "rt_empty": 2.35, "dd_min": 30, "dd_max": 37.5, "dd_mod": 55, "burst_shots": null, "burst_delay": null, "dpm_body": 756, "dpm_head": 1134, "dps_body": 210, "dps_head": 315, "ttk_b_light": 0.8, "stk_b_light": 9, "acc_b_light": 23.15, "ttk_h_light": 0.5, "stk_h_light": 6, "acc_h_light": 15.43, "ttk_b_med": 1.1, "stk_b_med": 12, "acc_b_med": 33.07, "ttk_h_med": 0.7, "stk_h_med": 8, "acc_h_med": 22.05, "ttk_b_heavy": 1.5, "stk_b_heavy": 16, "acc_b_heavy": 42.99, "ttk_h_heavy": 1, "stk_h_heavy": 11, "acc_h_heavy": 28.66, "last_update": "Ver. 11.6.0", "status": "Verified", "notes": "", "meta_pending": false}, {"cls": "medium", "name": "CB-01 REPEATER", "meta": false, "type": "Marksman Riffle", "firing_mode": "Single", "dmg_body": 88, "dmg_head": 132, "dmg_env": 25, "rpm": 66, "mag": 8, "rt_tactical": null, "rt_empty": 5.05, "dd_min": 35, "dd_max": 40, "dd_mod": 66, "burst_shots": null, "burst_delay": null, "dpm_body": 704, "dpm_head": 1056, "dps_body": 96.8, "dps_head": 145.2, "ttk_b_light": 0.91, "stk_b_light": 2, "acc_b_light": 24.86, "ttk_h_light": 0.91, "stk_h_light": 2, "acc_h_light": 16.57, "ttk_b_med": 1.82, "stk_b_med": 3, "acc_b_med": 35.51, "ttk_h_med": 0.91, "stk_h_med": 2, "acc_h_med": 23.67, "ttk_b_heavy": 2.73, "stk_b_heavy": 4, "acc_b_heavy": 46.16, "ttk_h_heavy": 1.82, "stk_h_heavy": 3, "acc_h_heavy": 30.78, "last_update": "Ver. 12.7.0", "status": "Verified", "notes": "Firing the weapon will cancel the reload animation. Aim down sights zoom time is 0.2s. Vs. Medium, Repeater is stronger than Pike for ranged duals.", "meta_pending": false}, {"cls": "medium", "name": "CERBERUS 12GA", "meta": true, "type": "Shotgun", "firing_mode": "Single", "dmg_body": 117, "dmg_head": null, "dmg_env": 91, "rpm": 100, "mag": 3, "rt_tactical": null, "rt_empty": 2.95, "dd_min": 10, "dd_max": 17.5, "dd_mod": 63, "burst_shots": null, "burst_delay": null, "dpm_body": 351, "dpm_head": null, "dps_body": 195, "dps_head": null, "ttk_b_light": 0.6, "stk_b_light": 2, "acc_b_light": 49.86, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 1.2, "stk_b_med": 3, "acc_b_med": 71.23, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 1.2, "stk_b_heavy": 3, "acc_b_heavy": 92.59, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 12.3.0", "status": "Verified", "notes": "Deals 117 damage on hit (9 x 13 pellets), and then an extra ~45 damage from the fire DoT that last for ~2 seconds.  DoT does not stack, and it resets on every hit. The burn value is ~15 damage/seconds.", "meta_pending": false}, {"cls": "medium", "name": "CHIMERA-XB", "meta": true, "type": "Marksman Riffle", "firing_mode": "Sinle", "dmg_body": 47, "dmg_head": 70.5, "dmg_env": 12, "rpm": 260, "mag": 15, "rt_tactical": 2.15, "rt_empty": 2.15, "dd_min": 17.5, "dd_max": 27.5, "dd_mod": 53, "burst_shots": null, "burst_delay": null, "dpm_body": 705, "dpm_head": 1057.5, "dps_body": 203.67, "dps_head": 305.5, "ttk_b_light": 0.69, "stk_b_light": 4, "acc_b_light": 24.82, "ttk_h_light": 0.46, "stk_h_light": 3, "acc_h_light": 16.55, "ttk_b_med": 1.15, "stk_b_med": 6, "acc_b_med": 35.46, "ttk_h_med": 0.69, "stk_h_med": 4, "acc_h_med": 23.64, "ttk_b_heavy": 1.38, "stk_b_heavy": 7, "acc_b_heavy": 46.1, "ttk_h_heavy": 0.92, "stk_h_heavy": 5, "acc_h_heavy": 30.73, "last_update": "Ver. 12.7.0", "status": "Verified", "notes": "", "meta_pending": true}, {"cls": "medium", "name": "CL-40 (DIRECT)", "meta": false, "type": "Grenade Launcher", "firing_mode": "Single", "dmg_body": 105, "dmg_head": null, "dmg_env": 300, "rpm": 75, "mag": 5, "rt_tactical": null, "rt_empty": 3.95, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": null, "burst_delay": null, "dpm_body": 525, "dpm_head": null, "dps_body": 131.25, "dps_head": null, "ttk_b_light": 0.8, "stk_b_light": 2, "acc_b_light": 33.33, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 1.6, "stk_b_med": 3, "acc_b_med": 47.62, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 2.4, "stk_b_heavy": 4, "acc_b_heavy": 61.9, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 10.0.0", "status": "Verified", "notes": "Self damage multiplier is 1.4. Damage modifier at the edge of the inner blast radius is 75% and outer blast radius is 10%.", "meta_pending": false}, {"cls": "medium", "name": "CL-40 (SPLASH)", "meta": false, "type": "Grenade Launcher", "firing_mode": "Single", "dmg_body": 90, "dmg_head": null, "dmg_env": null, "rpm": 75, "mag": 5, "rt_tactical": null, "rt_empty": 3.95, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": null, "burst_delay": null, "dpm_body": 450, "dpm_head": null, "dps_body": 112.5, "dps_head": null, "ttk_b_light": 0.8, "stk_b_light": 2, "acc_b_light": 38.89, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 1.6, "stk_b_med": 3, "acc_b_med": 55.56, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 2.4, "stk_b_heavy": 4, "acc_b_heavy": 72.22, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 10.0.0", "status": "Verified", "notes": "Inner blast radius for maximum damage is 0.6m.", "meta_pending": false}, {"cls": "medium", "name": "FAMAS", "meta": false, "type": "Assault Riffle", "firing_mode": "Burst", "dmg_body": 24, "dmg_head": 36, "dmg_env": 9, "rpm": 1080, "mag": 27, "rt_tactical": 2.15, "rt_empty": 2.4, "dd_min": 35, "dd_max": 42.5, "dd_mod": 50, "burst_shots": 3, "burst_delay": 0.27, "dpm_body": 648, "dpm_head": 972, "dps_body": 432, "dps_head": 648, "ttk_b_light": 0.93, "stk_b_light": 8, "acc_b_light": 27.01, "ttk_h_light": 0.49, "stk_h_light": 5, "acc_h_light": 18, "ttk_b_med": 1.37, "stk_b_med": 11, "acc_b_med": 38.58, "ttk_h_med": 0.87, "stk_h_med": 7, "acc_h_med": 25.72, "ttk_b_heavy": 1.8, "stk_b_heavy": 14, "acc_b_heavy": 50.15, "ttk_h_heavy": 1.31, "stk_h_heavy": 10, "acc_h_heavy": 33.44, "last_update": "Ver. 11.3.0", "status": "Under Verification", "notes": "Recoil recovery begins at 0.24s. Recoil recovery speed is 0.8.", "meta_pending": false}, {"cls": "medium", "name": "FCAR", "meta": false, "type": "Assault Riffle", "firing_mode": "Automatic", "dmg_body": 25, "dmg_head": 37.5, "dmg_env": 11, "rpm": 500, "mag": 20, "rt_tactical": 2.1, "rt_empty": 2.1, "dd_min": 35, "dd_max": 40, "dd_mod": 55, "burst_shots": null, "burst_delay": null, "dpm_body": 500, "dpm_head": 750, "dps_body": 208.33, "dps_head": 312.5, "ttk_b_light": 0.72, "stk_b_light": 7, "acc_b_light": 35, "ttk_h_light": 0.48, "stk_h_light": 5, "acc_h_light": 23.33, "ttk_b_med": 1.08, "stk_b_med": 10, "acc_b_med": 50, "ttk_h_med": 0.72, "stk_h_med": 7, "acc_h_med": 33.33, "ttk_b_heavy": 1.44, "stk_b_heavy": 13, "acc_b_heavy": 65, "ttk_h_heavy": 0.96, "stk_h_heavy": 9, "acc_h_heavy": 43.33, "last_update": "Ver. 11.0.0", "status": "Verified", "notes": "", "meta_pending": false}, {"cls": "medium", "name": "MODEL 1887", "meta": false, "type": "Shotgun", "firing_mode": "Single", "dmg_body": 117, "dmg_head": null, "dmg_env": 54, "rpm": 69, "mag": 7, "rt_tactical": null, "rt_empty": 4.3, "dd_min": 20, "dd_max": 30, "dd_mod": 65, "burst_shots": null, "burst_delay": null, "dpm_body": 819, "dpm_head": null, "dps_body": 134.55, "dps_head": null, "ttk_b_light": 0.87, "stk_b_light": 2, "acc_b_light": 21.37, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 1.74, "stk_b_med": 3, "acc_b_med": 30.53, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 1.74, "stk_b_heavy": 3, "acc_b_heavy": 39.68, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 11.0.0", "status": "Verified", "notes": "Firing the weapon will cancel the reload animation. Tactical reload intro animation duration is 1.5s.", "meta_pending": false}, {"cls": "medium", "name": "P90", "meta": false, "type": "SMG", "firing_mode": "Automatic", "dmg_body": 15, "dmg_head": 22.5, "dmg_env": 6, "rpm": 900, "mag": 50, "rt_tactical": 2.45, "rt_empty": 2.7, "dd_min": 18, "dd_max": 24, "dd_mod": 62, "burst_shots": null, "burst_delay": null, "dpm_body": 750, "dpm_head": 1125, "dps_body": 225, "dps_head": 337.5, "ttk_b_light": 0.73, "stk_b_light": 12, "acc_b_light": 23.33, "ttk_h_light": 0.47, "stk_h_light": 8, "acc_h_light": 15.56, "ttk_b_med": 1.07, "stk_b_med": 17, "acc_b_med": 33.33, "ttk_h_med": 0.73, "stk_h_med": 12, "acc_h_med": 22.22, "ttk_b_heavy": 1.4, "stk_b_heavy": 22, "acc_b_heavy": 43.33, "ttk_h_heavy": 0.93, "stk_h_heavy": 15, "acc_h_heavy": 28.89, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": "", "meta_pending": false}, {"cls": "medium", "name": "PIKE .556", "meta": false, "type": "Marksman Riffle", "firing_mode": "Single", "dmg_body": 50, "dmg_head": 75, "dmg_env": 22, "rpm": 200, "mag": 12, "rt_tactical": 2.1, "rt_empty": 3.25, "dd_min": 40, "dd_max": 50, "dd_mod": 80, "burst_shots": null, "burst_delay": null, "dpm_body": 600, "dpm_head": 900, "dps_body": 166.67, "dps_head": 250, "ttk_b_light": 0.9, "stk_b_light": 4, "acc_b_light": 29.17, "ttk_h_light": 0.6, "stk_h_light": 3, "acc_h_light": 19.44, "ttk_b_med": 1.2, "stk_b_med": 5, "acc_b_med": 41.67, "ttk_h_med": 0.9, "stk_h_med": 4, "acc_h_med": 27.78, "ttk_b_heavy": 1.8, "stk_b_heavy": 7, "acc_b_heavy": 54.17, "ttk_h_heavy": 1.2, "stk_h_heavy": 5, "acc_h_heavy": 36.11, "last_update": "Ver. 12.7.0", "status": "Verified", "notes": "Vs. Heavy, Pike is stronger than Repeater for ranged duals. Scope glint view angle is 60\u00b0.", "meta_pending": false}, {"cls": "medium", "name": "R.357", "meta": true, "type": "Handgun", "firing_mode": "Single", "dmg_body": 76, "dmg_head": 152, "dmg_env": 25, "rpm": 140, "mag": 6, "rt_tactical": 2.2, "rt_empty": 2.5, "dd_min": 27.5, "dd_max": 44, "dd_mod": 40, "burst_shots": null, "burst_delay": null, "dpm_body": 456, "dpm_head": 912, "dps_body": 177.33, "dps_head": 354.67, "ttk_b_light": 0.86, "stk_b_light": 3, "acc_b_light": 38.38, "ttk_h_light": 0.43, "stk_h_light": 2, "acc_h_light": 19.19, "ttk_b_med": 1.29, "stk_b_med": 4, "acc_b_med": 54.82, "ttk_h_med": 0.43, "stk_h_med": 2, "acc_h_med": 27.41, "ttk_b_heavy": 1.71, "stk_b_heavy": 5, "acc_b_heavy": 71.27, "ttk_h_heavy": 0.86, "stk_h_heavy": 3, "acc_h_heavy": 35.64, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": "", "meta_pending": false}, {"cls": "heavy", "name": ".50 AKIMBO", "meta": false, "type": "Handgun", "firing_mode": "Single", "dmg_body": 46, "dmg_head": 92, "dmg_env": 18, "rpm": 230, "mag": 14, "rt_tactical": 2.2, "rt_empty": 3, "dd_min": 32, "dd_max": 39, "dd_mod": 50, "burst_shots": null, "burst_delay": null, "dpm_body": 644, "dpm_head": 1288, "dps_body": 176.33, "dps_head": 352.67, "ttk_b_light": 0.78, "stk_b_light": 4, "acc_b_light": 27.17, "ttk_h_light": 0.26, "stk_h_light": 2, "acc_h_light": 13.59, "ttk_b_med": 1.3, "stk_b_med": 6, "acc_b_med": 38.82, "ttk_h_med": 0.52, "stk_h_med": 3, "acc_h_med": 19.41, "ttk_b_heavy": 1.83, "stk_b_heavy": 8, "acc_b_heavy": 50.47, "ttk_h_heavy": 0.78, "stk_h_heavy": 4, "acc_h_heavy": 25.23, "last_update": "Ver. 11.0.0", "status": "Verified", "notes": "Max bullet dispersion when firing from the hip is 7.5. Default hip fire dispersion when firing from the hip while standing is 1.8. Default dispersion when firing from the hip while moving is 2.2.", "meta_pending": false}, {"cls": "heavy", "name": "BFR TITAN", "meta": true, "type": "Handgun", "firing_mode": "Single", "dmg_body": 95, "dmg_head": 142.5, "dmg_env": 95, "rpm": 80.5, "mag": 5, "rt_tactical": null, "rt_empty": 5, "dd_min": 25, "dd_max": 40, "dd_mod": 70, "burst_shots": null, "burst_delay": null, "dpm_body": 475, "dpm_head": 712.5, "dps_body": 127.46, "dps_head": 191.19, "ttk_b_light": 0.75, "stk_b_light": 2, "acc_b_light": 36.84, "ttk_h_light": 0.75, "stk_h_light": 2, "acc_h_light": 24.56, "ttk_b_med": 1.49, "stk_b_med": 3, "acc_b_med": 52.63, "ttk_h_med": 0.75, "stk_h_med": 2, "acc_h_med": 35.09, "ttk_b_heavy": 2.24, "stk_b_heavy": 4, "acc_b_heavy": 68.42, "ttk_h_heavy": 1.49, "stk_h_heavy": 3, "acc_h_heavy": 45.61, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": "", "meta_pending": false}, {"cls": "heavy", "name": "FLAMETHROWER", "meta": false, "type": "Miscellaneous", "firing_mode": "Automatic", "dmg_body": 30, "dmg_head": null, "dmg_env": 2, "rpm": 170, "mag": 30, "rt_tactical": 3.55, "rt_empty": 3.55, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": null, "burst_delay": null, "dpm_body": 900, "dpm_head": null, "dps_body": 85, "dps_head": null, "ttk_b_light": 1.76, "stk_b_light": 6, "acc_b_light": 19.44, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 2.82, "stk_b_med": 9, "acc_b_med": 27.78, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 3.53, "stk_b_heavy": 11, "acc_b_heavy": 36.11, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 12.7.0", "status": "Verified", "notes": "Max. damage from burning is 45 per \"on fire\". Damage per burning tick is 15. The heat gained per tick is 60 (not the damage itself, it is a gauge)", "meta_pending": false}, {"cls": "heavy", "name": "KS-23", "meta": true, "type": "Shotgun", "firing_mode": "Single", "dmg_body": 100, "dmg_head": null, "dmg_env": 1000, "rpm": 78, "mag": 6, "rt_tactical": null, "rt_empty": 5.55, "dd_min": 12, "dd_max": 22, "dd_mod": 58, "burst_shots": null, "burst_delay": null, "dpm_body": 600, "dpm_head": null, "dps_body": 130, "dps_head": null, "ttk_b_light": 0.77, "stk_b_light": 2, "acc_b_light": 29.17, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 1.54, "stk_b_med": 3, "acc_b_med": 41.67, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 2.31, "stk_b_heavy": 4, "acc_b_heavy": 54.17, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": "Shots are hitscan within 25m, and then they become projectiles afterwards (with a projectile velocity of 280 m/s).  Firing the weapon will cancel the reload animation.", "meta_pending": false}, {"cls": "heavy", "name": "LEWIS GUN", "meta": true, "type": "LMG", "firing_mode": "Automatic", "dmg_body": 23, "dmg_head": 34.5, "dmg_env": 12, "rpm": 520, "mag": 47, "rt_tactical": 3.25, "rt_empty": 3.55, "dd_min": 35, "dd_max": 40, "dd_mod": 67, "burst_shots": null, "burst_delay": null, "dpm_body": 1081, "dpm_head": 1621.5, "dps_body": 199.33, "dps_head": 299, "ttk_b_light": 0.81, "stk_b_light": 8, "acc_b_light": 16.19, "ttk_h_light": 0.58, "stk_h_light": 6, "acc_h_light": 10.79, "ttk_b_med": 1.15, "stk_b_med": 11, "acc_b_med": 23.13, "ttk_h_med": 0.81, "stk_h_med": 8, "acc_h_med": 15.42, "ttk_b_heavy": 1.62, "stk_b_heavy": 15, "acc_b_heavy": 30.06, "ttk_h_heavy": 1.04, "stk_h_heavy": 10, "acc_h_heavy": 20.04, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": "", "meta_pending": false}, {"cls": "heavy", "name": "M134 MINIGUN", "meta": false, "type": "HMG", "firing_mode": "Automatic", "dmg_body": 11, "dmg_head": 14.63, "dmg_env": 35, "rpm": 1500, "mag": 300, "rt_tactical": 5, "rt_empty": 5.25, "dd_min": 30, "dd_max": 50, "dd_mod": 53, "burst_shots": null, "burst_delay": null, "dpm_body": 3300, "dpm_head": 4389, "dps_body": 275, "dps_head": 365.75, "ttk_b_light": 0.6, "stk_b_light": 16, "acc_b_light": 5.3, "ttk_h_light": 0.44, "stk_h_light": 12, "acc_h_light": 3.99, "ttk_b_med": 0.88, "stk_b_med": 23, "acc_b_med": 7.58, "ttk_h_med": 0.68, "stk_h_med": 18, "acc_h_med": 5.7, "ttk_b_heavy": 1.16, "stk_b_heavy": 30, "acc_b_heavy": 9.85, "ttk_h_heavy": 0.88, "stk_h_heavy": 23, "acc_h_heavy": 7.4, "last_update": "Ver. 12.7.0", "status": "Verified", "notes": "TTK assumes a full ramp-up to max. fire rate.  Major levels of spread make it 100% accurate only at close range (within ~5m).  Spin-up time until minimum fire rate (500 RPM) is 0.90s.  Spin-up time until maximum fire rate is 1.60s. Aiming/crouch movement speed is 1.38m/s.", "meta_pending": false}, {"cls": "heavy", "name": "M60", "meta": false, "type": "LMG", "firing_mode": "Automatic", "dmg_body": 20, "dmg_head": 30, "dmg_env": 9, "rpm": 600, "mag": 70, "rt_tactical": 3.55, "rt_empty": 3.55, "dd_min": 25, "dd_max": 35, "dd_mod": 50, "burst_shots": null, "burst_delay": null, "dpm_body": 1400, "dpm_head": 2100, "dps_body": 200, "dps_head": 300, "ttk_b_light": 0.8, "stk_b_light": 9, "acc_b_light": 12.5, "ttk_h_light": 0.5, "stk_h_light": 6, "acc_h_light": 8.33, "ttk_b_med": 1.2, "stk_b_med": 13, "acc_b_med": 17.86, "ttk_h_med": 0.8, "stk_h_med": 9, "acc_h_med": 11.9, "ttk_b_heavy": 1.6, "stk_b_heavy": 17, "acc_b_heavy": 23.21, "ttk_h_heavy": 1, "stk_h_heavy": 11, "acc_h_heavy": 15.48, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": "", "meta_pending": false}, {"cls": "heavy", "name": "MGL-32", "meta": false, "type": "Grenade Launcher", "firing_mode": "Single", "dmg_body": 97, "dmg_head": null, "dmg_env": 300, "rpm": 90, "mag": 6, "rt_tactical": 2.85, "rt_empty": 3.1, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": null, "burst_delay": null, "dpm_body": 582, "dpm_head": null, "dps_body": 145.5, "dps_head": null, "ttk_b_light": 0.67, "stk_b_light": 2, "acc_b_light": 30.07, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 1.33, "stk_b_med": 3, "acc_b_med": 42.96, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 2, "stk_b_heavy": 4, "acc_b_heavy": 55.84, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": "Rounds detonate on impact after the 1st bounce. Maximum fuse time = 2.5s. Explosion inner radius = 2m. Damage modifier at the edge of the inner blast radius is 90% and outer blast radius is 12%.", "meta_pending": false}, {"cls": "heavy", "name": "SA1216", "meta": false, "type": "Shotgun", "firing_mode": "Automatic/Single", "dmg_body": 72, "dmg_head": null, "dmg_env": 12, "rpm": 190, "mag": null, "rt_tactical": 2.35, "rt_empty": null, "dd_min": 12.5, "dd_max": 20, "dd_mod": 67, "burst_shots": null, "burst_delay": null, "dpm_body": null, "dpm_head": null, "dps_body": 228, "dps_head": null, "ttk_b_light": 0.63, "stk_b_light": 3, "acc_b_light": 60.76, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 0.95, "stk_b_med": 4, "acc_b_med": 86.81, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 1.26, "stk_b_heavy": 5, "acc_b_heavy": 112.85, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": "Quick reload triggers when you have emptied a magazine, and when you have a \"quick magazine\" available (indicated by the bars near your ammo count). Otherwise, a normal reload will occur. REQ ACC is only taking into account first charger (not the full magazine)", "meta_pending": false}, {"cls": "heavy", "name": "SHAK-50", "meta": true, "type": "Assault Riffle", "firing_mode": "Automatic", "dmg_body": 30, "dmg_head": 45, "dmg_env": 14, "rpm": 420, "mag": 20, "rt_tactical": 2.4, "rt_empty": 3.2, "dd_min": 15, "dd_max": 25, "dd_mod": 67, "burst_shots": null, "burst_delay": null, "dpm_body": 600, "dpm_head": 900, "dps_body": 210, "dps_head": 315, "ttk_b_light": 0.71, "stk_b_light": 6, "acc_b_light": 29.17, "ttk_h_light": 0.43, "stk_h_light": 4, "acc_h_light": 19.44, "ttk_b_med": 1.14, "stk_b_med": 9, "acc_b_med": 41.67, "ttk_h_med": 0.71, "stk_h_med": 6, "acc_h_med": 27.78, "ttk_b_heavy": 1.43, "stk_b_heavy": 11, "acc_b_heavy": 54.17, "ttk_h_heavy": 1, "stk_h_heavy": 8, "acc_h_heavy": 36.11, "last_update": "Ver. 7.3.0", "status": "Verified", "notes": "Shoots 2 bullets per round, spread out horizontally, each dealing 15 damage.", "meta_pending": false}];
-let W = LATEST;
 const SHEET_URL = "https://docs.google.com/spreadsheets/d/1CAlLb9ebPWtXdsRKocSeIddDGa4xy5Hn3pzz4poGpD0/gviz/tq?tqx=out:csv&gid=276374354";
+const VERSIONS = ["12.3.0", "12.7.0", "12.9.0"];
+let LATEST = [{"cls": "light", "name": "93R", "meta": false, "meta_pending": false, "type": "Handgun", "firing_mode": "Burst", "dmg_body": 25, "dmg_head": 37.5, "dmg_env": 7, "rpm": 1000, "mag": 24, "rt_tactical": 1.45, "rt_empty": 1.75, "dd_min": 22.5, "dd_max": 30, "dd_mod": 50, "burst_shots": 3, "burst_delay": 0.275, "dpm_body": 600, "dpm_head": 900, "dps_body": 416.67, "dps_head": 625, "ttk_b_light": 0.91, "stk_b_light": 7, "acc_b_light": 29.17, "ttk_h_light": 0.52, "stk_h_light": 5, "acc_h_light": 19.44, "ttk_b_med": 1.37, "stk_b_med": 10, "acc_b_med": 41.67, "ttk_h_med": 0.91, "stk_h_med": 7, "acc_h_med": 27.78, "ttk_b_heavy": 1.82, "stk_b_heavy": 13, "acc_b_heavy": 54.17, "ttk_h_heavy": 1.03, "stk_h_heavy": 9, "acc_h_heavy": 36.11, "last_update": "Ver. 12.8.0", "status": "Under Verification", "notes": ""}, {"cls": "light", "name": "ARN-220", "meta": true, "meta_pending": false, "type": "Assault Riffle", "firing_mode": "Automatic", "dmg_body": 17, "dmg_head": 25.5, "dmg_env": 3.5, "rpm": 750, "mag": null, "rt_tactical": 2.45, "rt_empty": null, "dd_min": 37.5, "dd_max": 45, "dd_mod": 72, "burst_shots": null, "burst_delay": null, "dpm_body": null, "dpm_head": null, "dps_body": 212.5, "dps_head": 318.75, "ttk_b_light": 0.8, "stk_b_light": 11, "acc_b_light": 34.31, "ttk_h_light": 0.48, "stk_h_light": 7, "acc_h_light": 22.88, "ttk_b_med": 1.12, "stk_b_med": 15, "acc_b_med": 49.02, "ttk_h_med": 0.72, "stk_h_med": 10, "acc_h_med": 32.68, "ttk_b_heavy": 1.52, "stk_b_heavy": 20, "acc_b_heavy": 63.73, "ttk_h_heavy": 0.96, "stk_h_heavy": 13, "acc_h_heavy": 42.48, "last_update": "Ver. 11.6.0", "status": "Verified", "notes": "Quick reload triggers when you have emptied a magazine, and when you have a \"quick magazine\" available (indicated by the bars near your ammo count). Otherwise, a normal reload will occur. REQ ACC is only taking into account first charger (not the full magazine)"}, {"cls": "light", "name": "LH1", "meta": false, "meta_pending": false, "type": "Marksman Riffle", "firing_mode": "Single", "dmg_body": 42, "dmg_head": 84, "dmg_env": 14, "rpm": 280, "mag": 15, "rt_tactical": 1.95, "rt_empty": 2.85, "dd_min": 35, "dd_max": 45, "dd_mod": 72, "burst_shots": null, "burst_delay": null, "dpm_body": 630, "dpm_head": 1260, "dps_body": 196, "dps_head": 392, "ttk_b_light": 0.86, "stk_b_light": 5, "acc_b_light": 27.78, "ttk_h_light": 0.43, "stk_h_light": 3, "acc_h_light": 13.89, "ttk_b_med": 1.07, "stk_b_med": 6, "acc_b_med": 39.68, "ttk_h_med": 0.43, "stk_h_med": 3, "acc_h_med": 19.84, "ttk_b_heavy": 1.5, "stk_b_heavy": 8, "acc_b_heavy": 51.59, "ttk_h_heavy": 0.64, "stk_h_heavy": 4, "acc_h_heavy": 25.79, "last_update": "Ver. 12.7.0", "status": "Verified", "notes": ""}, {"cls": "light", "name": "M11", "meta": true, "meta_pending": false, "type": "SMG", "firing_mode": "Automatic", "dmg_body": 16, "dmg_head": 24, "dmg_env": 5, "rpm": 1000, "mag": 40, "rt_tactical": 1.55, "rt_empty": 1.85, "dd_min": 10, "dd_max": 20, "dd_mod": 45, "burst_shots": null, "burst_delay": null, "dpm_body": 640, "dpm_head": 960, "dps_body": 266.67, "dps_head": 400, "ttk_b_light": 0.6, "stk_b_light": 11, "acc_b_light": 27.34, "ttk_h_light": 0.42, "stk_h_light": 8, "acc_h_light": 18.23, "ttk_b_med": 0.9, "stk_b_med": 16, "acc_b_med": 39.06, "ttk_h_med": 0.6, "stk_h_med": 11, "acc_h_med": 26.04, "ttk_b_heavy": 1.2, "stk_b_heavy": 21, "acc_b_heavy": 50.78, "ttk_h_heavy": 0.78, "stk_h_heavy": 14, "acc_h_heavy": 33.85, "last_update": "Ver. 11.6.0", "status": "Verified", "notes": "Recoil & Bullet dispersion (ADS + Hipfire) is increased since update ver. 11.6.0"}, {"cls": "light", "name": "M26 MATTER", "meta": false, "meta_pending": false, "type": "Shotgun", "firing_mode": "Single", "dmg_body": 121, "dmg_head": null, "dmg_env": 99, "rpm": 85, "mag": 8, "rt_tactical": 2.05, "rt_empty": 2.45, "dd_min": 15, "dd_max": 25, "dd_mod": 64, "burst_shots": null, "burst_delay": null, "dpm_body": 968, "dpm_head": null, "dps_body": 171.42, "dps_head": null, "ttk_b_light": 0.71, "stk_b_light": 2, "acc_b_light": 18.08, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 1.41, "stk_b_med": 3, "acc_b_med": 25.83, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 1.41, "stk_b_heavy": 3, "acc_b_heavy": 33.57, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 10.6.0", "status": "Verified", "notes": ""}, {"cls": "light", "name": "RECURVE BOW (UNCHARGED)", "meta": false, "meta_pending": false, "type": "Marksman Riffle", "firing_mode": "Single", "dmg_body": 60, "dmg_head": 90, "dmg_env": 12.125, "rpm": 78, "mag": null, "rt_tactical": null, "rt_empty": null, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": null, "burst_delay": null, "dpm_body": null, "dpm_head": null, "dps_body": 78, "dps_head": 117, "ttk_b_light": 1.54, "stk_b_light": 3, "acc_b_light": null, "ttk_h_light": 0.77, "stk_h_light": 2, "acc_h_light": null, "ttk_b_med": 3.08, "stk_b_med": 5, "acc_b_med": null, "ttk_h_med": 1.54, "stk_h_med": 3, "acc_h_med": null, "ttk_b_heavy": 3.85, "stk_b_heavy": 6, "acc_b_heavy": null, "ttk_h_heavy": 2.31, "stk_h_heavy": 4, "acc_h_heavy": null, "last_update": "Ver. 11.6.0", "status": "Verified", "notes": "Takes ~160ms to fire the 1st shot. TTK does not account for projectile travel time. Rate of fire overall is 103 RPM. Minimum draw time is 0.08s."}, {"cls": "light", "name": "RECURVE BOW (CHARGED)", "meta": false, "meta_pending": false, "type": "Marksman Riffle", "firing_mode": "Single", "dmg_body": 126, "dmg_head": 189, "dmg_env": 25, "rpm": 48, "mag": null, "rt_tactical": null, "rt_empty": null, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": null, "burst_delay": null, "dpm_body": null, "dpm_head": null, "dps_body": 100.8, "dps_head": 151.2, "ttk_b_light": 1.25, "stk_b_light": 2, "acc_b_light": null, "ttk_h_light": 0, "stk_h_light": 1, "acc_h_light": null, "ttk_b_med": 1.25, "stk_b_med": 2, "acc_b_med": null, "ttk_h_med": 1.25, "stk_h_med": 2, "acc_h_med": null, "ttk_b_heavy": 2.5, "stk_b_heavy": 3, "acc_b_heavy": null, "ttk_h_heavy": 1.25, "stk_h_heavy": 2, "acc_h_heavy": null, "last_update": "Ver. 11.6.0", "status": "Verified", "notes": "Takes ~640ms to charge a shot.  TTK does not account for projectile travel time.  Damage increases from 60 to 126 (continuously) based on how long this weapon was charged."}, {"cls": "light", "name": "SH1900", "meta": false, "meta_pending": false, "type": "Shotgun", "firing_mode": "Single", "dmg_body": 180, "dmg_head": null, "dmg_env": 90, "rpm": 80, "mag": 2, "rt_tactical": 2.2, "rt_empty": 2.6, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": null, "burst_delay": null, "dpm_body": 360, "dpm_head": null, "dps_body": 240, "dps_head": null, "ttk_b_light": 0, "stk_b_light": 1, "acc_b_light": 48.61, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 0.75, "stk_b_med": 2, "acc_b_med": 69.44, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 0.75, "stk_b_heavy": 2, "acc_b_heavy": 90.28, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 10.0.0", "status": "Verified", "notes": "Damage per bullet is 12*15 = 180 damage."}, {"cls": "light", "name": "SR-84", "meta": false, "meta_pending": false, "type": "Marksman Riffle", "firing_mode": "Single", "dmg_body": 122, "dmg_head": 244, "dmg_env": 27, "rpm": 40, "mag": 6, "rt_tactical": 1.95, "rt_empty": 3.35, "dd_min": 80, "dd_max": 100, "dd_mod": 75, "burst_shots": null, "burst_delay": null, "dpm_body": 732, "dpm_head": 1464, "dps_body": 81.33, "dps_head": 162.67, "ttk_b_light": 1.5, "stk_b_light": 2, "acc_b_light": 23.91, "ttk_h_light": 0, "stk_h_light": 1, "acc_h_light": 11.95, "ttk_b_med": 3, "stk_b_med": 3, "acc_b_med": 34.15, "ttk_h_med": 1.5, "stk_h_med": 2, "acc_h_med": 17.08, "ttk_b_heavy": 3, "stk_b_heavy": 3, "acc_b_heavy": 44.4, "ttk_h_heavy": 1.5, "stk_h_heavy": 2, "acc_h_heavy": 22.2, "last_update": "Ver. 12.8.0", "status": "Verified", "notes": "Bullets are hitscan up until 40m, and then converted into projectiles afterwards. Air drag on the projectile is 0.08. Initial projectile velocity is 240 m/s. Gravity multiplier on the projectile is 0.55. Scope glint view angle is 60\u00b0."}, {"cls": "light", "name": "THROWING KNIVES", "meta": false, "meta_pending": false, "type": "Miscellaneous", "firing_mode": "Automatic/Burst", "dmg_body": 60, "dmg_head": 90, "dmg_env": 20, "rpm": 545.45, "mag": null, "rt_tactical": null, "rt_empty": null, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": 2, "burst_delay": 0.59, "dpm_body": null, "dpm_head": null, "dps_body": 545.45, "dps_head": 818.18, "ttk_b_light": 0.81, "stk_b_light": 3, "acc_b_light": null, "ttk_h_light": 0.11, "stk_h_light": 2, "acc_h_light": null, "ttk_b_med": 1.62, "stk_b_med": 5, "acc_b_med": null, "ttk_h_med": 0.81, "stk_h_med": 3, "acc_h_med": null, "ttk_b_heavy": 1.73, "stk_b_heavy": 6, "acc_b_heavy": null, "ttk_h_heavy": 0.92, "stk_h_heavy": 4, "acc_h_heavy": null, "last_update": "Ver. 4.0.0", "status": "Under Verification", "notes": "TTK does not account for projectile travel time, or the initial delay when throwing the knives.  It represents more of a \"time-to-death\" calculation, if anything."}, {"cls": "light", "name": "THROWING KNIVES (ALT.)", "meta": false, "meta_pending": false, "type": "Miscellaneous", "firing_mode": "Single", "dmg_body": 140, "dmg_head": 210, "dmg_env": 40, "rpm": 27.7, "mag": null, "rt_tactical": null, "rt_empty": null, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": null, "burst_delay": null, "dpm_body": null, "dpm_head": null, "dps_body": 64.63, "dps_head": 96.95, "ttk_b_light": 2.17, "stk_b_light": 2, "acc_b_light": null, "ttk_h_light": 0, "stk_h_light": 1, "acc_h_light": null, "ttk_b_med": 2.17, "stk_b_med": 2, "acc_b_med": null, "ttk_h_med": 2.17, "stk_h_med": 2, "acc_h_med": null, "ttk_b_heavy": 4.33, "stk_b_heavy": 3, "acc_b_heavy": null, "ttk_h_heavy": 2.17, "stk_h_heavy": 2, "acc_h_heavy": null, "last_update": "Ver. 4.0.0", "status": "Verified", "notes": "TTK does not account for projectile travel time, or the initial delay when throwing the knives.  It represents more of a \"time-to-death\" calculation, if anything."}, {"cls": "light", "name": "V9S", "meta": true, "meta_pending": false, "type": "Handgun", "firing_mode": "Single", "dmg_body": 38, "dmg_head": 57, "dmg_env": 8, "rpm": 360, "mag": 18, "rt_tactical": 1.25, "rt_empty": 1.5, "dd_min": 15, "dd_max": 20, "dd_mod": 65, "burst_shots": null, "burst_delay": null, "dpm_body": 684, "dpm_head": 1026, "dps_body": 228, "dps_head": 342, "ttk_b_light": 0.67, "stk_b_light": 5, "acc_b_light": 25.58, "ttk_h_light": 0.5, "stk_h_light": 4, "acc_h_light": 17.06, "ttk_b_med": 1, "stk_b_med": 7, "acc_b_med": 36.55, "ttk_h_med": 0.67, "stk_h_med": 5, "acc_h_med": 24.37, "ttk_b_heavy": 1.33, "stk_b_heavy": 9, "acc_b_heavy": 47.51, "ttk_h_heavy": 0.83, "stk_h_heavy": 6, "acc_h_heavy": 31.68, "last_update": "Ver. 10.6.0", "status": "Verified", "notes": ""}, {"cls": "light", "name": "XP-54", "meta": true, "meta_pending": false, "type": "SMG", "firing_mode": "Automatic", "dmg_body": 16, "dmg_head": 24, "dmg_env": 8, "rpm": 880, "mag": 34, "rt_tactical": 2.25, "rt_empty": 2.5, "dd_min": 22.5, "dd_max": 32.5, "dd_mod": 52, "burst_shots": null, "burst_delay": null, "dpm_body": 544, "dpm_head": 816, "dps_body": 234.67, "dps_head": 352, "ttk_b_light": 0.68, "stk_b_light": 11, "acc_b_light": 32.17, "ttk_h_light": 0.48, "stk_h_light": 8, "acc_h_light": 21.45, "ttk_b_med": 1.02, "stk_b_med": 16, "acc_b_med": 45.96, "ttk_h_med": 0.68, "stk_h_med": 11, "acc_h_med": 30.64, "ttk_b_heavy": 1.36, "stk_b_heavy": 21, "acc_b_heavy": 59.74, "ttk_h_heavy": 0.89, "stk_h_heavy": 14, "acc_h_heavy": 39.83, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": ""}, {"cls": "medium", "name": "AKM", "meta": false, "meta_pending": false, "type": "Assault Riffle", "firing_mode": "Automatic", "dmg_body": 21, "dmg_head": 31.5, "dmg_env": 10, "rpm": 600, "mag": 36, "rt_tactical": 2.35, "rt_empty": 2.35, "dd_min": 30, "dd_max": 37.5, "dd_mod": 55, "burst_shots": null, "burst_delay": null, "dpm_body": 756, "dpm_head": 1134, "dps_body": 210, "dps_head": 315, "ttk_b_light": 0.8, "stk_b_light": 9, "acc_b_light": 23.15, "ttk_h_light": 0.5, "stk_h_light": 6, "acc_h_light": 15.43, "ttk_b_med": 1.1, "stk_b_med": 12, "acc_b_med": 33.07, "ttk_h_med": 0.7, "stk_h_med": 8, "acc_h_med": 22.05, "ttk_b_heavy": 1.5, "stk_b_heavy": 16, "acc_b_heavy": 42.99, "ttk_h_heavy": 1, "stk_h_heavy": 11, "acc_h_heavy": 28.66, "last_update": "Ver. 11.6.0", "status": "Verified", "notes": ""}, {"cls": "medium", "name": "CB-01 REPEATER", "meta": false, "meta_pending": false, "type": "Marksman Riffle", "firing_mode": "Single", "dmg_body": 88, "dmg_head": 132, "dmg_env": 25, "rpm": 66, "mag": 8, "rt_tactical": null, "rt_empty": 5.05, "dd_min": 35, "dd_max": 40, "dd_mod": 66, "burst_shots": null, "burst_delay": null, "dpm_body": 704, "dpm_head": 1056, "dps_body": 96.8, "dps_head": 145.2, "ttk_b_light": 0.91, "stk_b_light": 2, "acc_b_light": 24.86, "ttk_h_light": 0.91, "stk_h_light": 2, "acc_h_light": 16.57, "ttk_b_med": 1.82, "stk_b_med": 3, "acc_b_med": 35.51, "ttk_h_med": 0.91, "stk_h_med": 2, "acc_h_med": 23.67, "ttk_b_heavy": 2.73, "stk_b_heavy": 4, "acc_b_heavy": 46.16, "ttk_h_heavy": 1.82, "stk_h_heavy": 3, "acc_h_heavy": 30.78, "last_update": "Ver. 12.7.0", "status": "Verified", "notes": "Firing the weapon will cancel the reload animation. Aim down sights zoom time is 0.2s. Vs. Medium, Repeater is stronger than Pike for ranged duals."}, {"cls": "medium", "name": "CERBERUS 12GA", "meta": true, "meta_pending": false, "type": "Shotgun", "firing_mode": "Single", "dmg_body": 117, "dmg_head": null, "dmg_env": 91, "rpm": 100, "mag": 3, "rt_tactical": null, "rt_empty": 2.95, "dd_min": 10, "dd_max": 17.5, "dd_mod": 63, "burst_shots": null, "burst_delay": null, "dpm_body": 351, "dpm_head": null, "dps_body": 195, "dps_head": null, "ttk_b_light": 0.6, "stk_b_light": 2, "acc_b_light": 49.86, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 1.2, "stk_b_med": 3, "acc_b_med": 71.23, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 1.2, "stk_b_heavy": 3, "acc_b_heavy": 92.59, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 12.3.0", "status": "Verified", "notes": "Deals 117 damage on hit (9 x 13 pellets), and then an extra ~45 damage from the fire DoT that last for ~2 seconds.  DoT does not stack, and it resets on every hit. The burn value is ~15 damage/seconds."}, {"cls": "medium", "name": "CHIMERA-XB", "meta": true, "meta_pending": true, "type": "Marksman Riffle", "firing_mode": "Sinle", "dmg_body": 47, "dmg_head": 70.5, "dmg_env": 12, "rpm": 260, "mag": 15, "rt_tactical": 2.15, "rt_empty": 2.15, "dd_min": 17.5, "dd_max": 27.5, "dd_mod": 53, "burst_shots": null, "burst_delay": null, "dpm_body": 705, "dpm_head": 1057.5, "dps_body": 203.67, "dps_head": 305.5, "ttk_b_light": 0.69, "stk_b_light": 4, "acc_b_light": 24.82, "ttk_h_light": 0.46, "stk_h_light": 3, "acc_h_light": 16.55, "ttk_b_med": 1.15, "stk_b_med": 6, "acc_b_med": 35.46, "ttk_h_med": 0.69, "stk_h_med": 4, "acc_h_med": 23.64, "ttk_b_heavy": 1.38, "stk_b_heavy": 7, "acc_b_heavy": 46.1, "ttk_h_heavy": 0.92, "stk_h_heavy": 5, "acc_h_heavy": 30.73, "last_update": "Ver. 12.7.0", "status": "Verified", "notes": ""}, {"cls": "medium", "name": "CL-40 (DIRECT)", "meta": false, "meta_pending": false, "type": "Grenade Launcher", "firing_mode": "Single", "dmg_body": 105, "dmg_head": null, "dmg_env": 300, "rpm": 75, "mag": 5, "rt_tactical": null, "rt_empty": 3.95, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": null, "burst_delay": null, "dpm_body": 525, "dpm_head": null, "dps_body": 131.25, "dps_head": null, "ttk_b_light": 0.8, "stk_b_light": 2, "acc_b_light": 33.33, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 1.6, "stk_b_med": 3, "acc_b_med": 47.62, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 2.4, "stk_b_heavy": 4, "acc_b_heavy": 61.9, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 10.0.0", "status": "Verified", "notes": "Self damage multiplier is 1.4. Damage modifier at the edge of the inner blast radius is 75% and outer blast radius is 10%."}, {"cls": "medium", "name": "CL-40 (SPLASH)", "meta": false, "meta_pending": false, "type": "Grenade Launcher", "firing_mode": "Single", "dmg_body": 90, "dmg_head": null, "dmg_env": null, "rpm": 75, "mag": 5, "rt_tactical": null, "rt_empty": 3.95, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": null, "burst_delay": null, "dpm_body": 450, "dpm_head": null, "dps_body": 112.5, "dps_head": null, "ttk_b_light": 0.8, "stk_b_light": 2, "acc_b_light": 38.89, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 1.6, "stk_b_med": 3, "acc_b_med": 55.56, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 2.4, "stk_b_heavy": 4, "acc_b_heavy": 72.22, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 10.0.0", "status": "Verified", "notes": "Inner blast radius for maximum damage is 0.6m."}, {"cls": "medium", "name": "FAMAS", "meta": false, "meta_pending": false, "type": "Assault Riffle", "firing_mode": "Burst", "dmg_body": 24, "dmg_head": 36, "dmg_env": 9, "rpm": 1080, "mag": 27, "rt_tactical": 2.15, "rt_empty": 2.4, "dd_min": 35, "dd_max": 42.5, "dd_mod": 50, "burst_shots": 3, "burst_delay": 0.27, "dpm_body": 648, "dpm_head": 972, "dps_body": 432, "dps_head": 648, "ttk_b_light": 0.93, "stk_b_light": 8, "acc_b_light": 27.01, "ttk_h_light": 0.49, "stk_h_light": 5, "acc_h_light": 18, "ttk_b_med": 1.37, "stk_b_med": 11, "acc_b_med": 38.58, "ttk_h_med": 0.87, "stk_h_med": 7, "acc_h_med": 25.72, "ttk_b_heavy": 1.8, "stk_b_heavy": 14, "acc_b_heavy": 50.15, "ttk_h_heavy": 1.31, "stk_h_heavy": 10, "acc_h_heavy": 33.44, "last_update": "Ver. 11.3.0", "status": "Under Verification", "notes": "Recoil recovery begins at 0.24s. Recoil recovery speed is 0.8."}, {"cls": "medium", "name": "FCAR", "meta": false, "meta_pending": false, "type": "Assault Riffle", "firing_mode": "Automatic", "dmg_body": 25, "dmg_head": 37.5, "dmg_env": 11, "rpm": 500, "mag": 20, "rt_tactical": 2.1, "rt_empty": 2.1, "dd_min": 35, "dd_max": 40, "dd_mod": 55, "burst_shots": null, "burst_delay": null, "dpm_body": 500, "dpm_head": 750, "dps_body": 208.33, "dps_head": 312.5, "ttk_b_light": 0.72, "stk_b_light": 7, "acc_b_light": 35, "ttk_h_light": 0.48, "stk_h_light": 5, "acc_h_light": 23.33, "ttk_b_med": 1.08, "stk_b_med": 10, "acc_b_med": 50, "ttk_h_med": 0.72, "stk_h_med": 7, "acc_h_med": 33.33, "ttk_b_heavy": 1.44, "stk_b_heavy": 13, "acc_b_heavy": 65, "ttk_h_heavy": 0.96, "stk_h_heavy": 9, "acc_h_heavy": 43.33, "last_update": "Ver. 11.0.0", "status": "Verified", "notes": ""}, {"cls": "medium", "name": "MODEL 1887", "meta": false, "meta_pending": false, "type": "Shotgun", "firing_mode": "Single", "dmg_body": 117, "dmg_head": null, "dmg_env": 54, "rpm": 69, "mag": 7, "rt_tactical": null, "rt_empty": 4.3, "dd_min": 20, "dd_max": 30, "dd_mod": 65, "burst_shots": null, "burst_delay": null, "dpm_body": 819, "dpm_head": null, "dps_body": 134.55, "dps_head": null, "ttk_b_light": 0.87, "stk_b_light": 2, "acc_b_light": 21.37, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 1.74, "stk_b_med": 3, "acc_b_med": 30.53, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 1.74, "stk_b_heavy": 3, "acc_b_heavy": 39.68, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 11.0.0", "status": "Verified", "notes": "Firing the weapon will cancel the reload animation. Tactical reload intro animation duration is 1.5s."}, {"cls": "medium", "name": "P90", "meta": false, "meta_pending": false, "type": "SMG", "firing_mode": "Automatic", "dmg_body": 15, "dmg_head": 22.5, "dmg_env": 6, "rpm": 900, "mag": 50, "rt_tactical": 2.45, "rt_empty": 2.7, "dd_min": 18, "dd_max": 24, "dd_mod": 62, "burst_shots": null, "burst_delay": null, "dpm_body": 750, "dpm_head": 1125, "dps_body": 225, "dps_head": 337.5, "ttk_b_light": 0.73, "stk_b_light": 12, "acc_b_light": 23.33, "ttk_h_light": 0.47, "stk_h_light": 8, "acc_h_light": 15.56, "ttk_b_med": 1.07, "stk_b_med": 17, "acc_b_med": 33.33, "ttk_h_med": 0.73, "stk_h_med": 12, "acc_h_med": 22.22, "ttk_b_heavy": 1.4, "stk_b_heavy": 22, "acc_b_heavy": 43.33, "ttk_h_heavy": 0.93, "stk_h_heavy": 15, "acc_h_heavy": 28.89, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": ""}, {"cls": "medium", "name": "PIKE .556", "meta": false, "meta_pending": false, "type": "Marksman Riffle", "firing_mode": "Single", "dmg_body": 50, "dmg_head": 75, "dmg_env": 22, "rpm": 200, "mag": 12, "rt_tactical": 2.1, "rt_empty": 3.25, "dd_min": 40, "dd_max": 50, "dd_mod": 80, "burst_shots": null, "burst_delay": null, "dpm_body": 600, "dpm_head": 900, "dps_body": 166.67, "dps_head": 250, "ttk_b_light": 0.9, "stk_b_light": 4, "acc_b_light": 29.17, "ttk_h_light": 0.6, "stk_h_light": 3, "acc_h_light": 19.44, "ttk_b_med": 1.2, "stk_b_med": 5, "acc_b_med": 41.67, "ttk_h_med": 0.9, "stk_h_med": 4, "acc_h_med": 27.78, "ttk_b_heavy": 1.8, "stk_b_heavy": 7, "acc_b_heavy": 54.17, "ttk_h_heavy": 1.2, "stk_h_heavy": 5, "acc_h_heavy": 36.11, "last_update": "Ver. 12.7.0", "status": "Verified", "notes": "Vs. Heavy, Pike is stronger than Repeater for ranged duals. Scope glint view angle is 60\u00b0."}, {"cls": "medium", "name": "R.357", "meta": true, "meta_pending": false, "type": "Handgun", "firing_mode": "Single", "dmg_body": 76, "dmg_head": 152, "dmg_env": 25, "rpm": 140, "mag": 6, "rt_tactical": 2.2, "rt_empty": 2.5, "dd_min": 27.5, "dd_max": 44, "dd_mod": 40, "burst_shots": null, "burst_delay": null, "dpm_body": 456, "dpm_head": 912, "dps_body": 177.33, "dps_head": 354.67, "ttk_b_light": 0.86, "stk_b_light": 3, "acc_b_light": 38.38, "ttk_h_light": 0.43, "stk_h_light": 2, "acc_h_light": 19.19, "ttk_b_med": 1.29, "stk_b_med": 4, "acc_b_med": 54.82, "ttk_h_med": 0.43, "stk_h_med": 2, "acc_h_med": 27.41, "ttk_b_heavy": 1.71, "stk_b_heavy": 5, "acc_b_heavy": 71.27, "ttk_h_heavy": 0.86, "stk_h_heavy": 3, "acc_h_heavy": 35.64, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": ""}, {"cls": "heavy", "name": ".50 AKIMBO", "meta": false, "meta_pending": false, "type": "Handgun", "firing_mode": "Single", "dmg_body": 46, "dmg_head": 92, "dmg_env": 18, "rpm": 230, "mag": 14, "rt_tactical": 2.2, "rt_empty": 3, "dd_min": 32, "dd_max": 39, "dd_mod": 50, "burst_shots": null, "burst_delay": null, "dpm_body": 644, "dpm_head": 1288, "dps_body": 176.33, "dps_head": 352.67, "ttk_b_light": 0.78, "stk_b_light": 4, "acc_b_light": 27.17, "ttk_h_light": 0.26, "stk_h_light": 2, "acc_h_light": 13.59, "ttk_b_med": 1.3, "stk_b_med": 6, "acc_b_med": 38.82, "ttk_h_med": 0.52, "stk_h_med": 3, "acc_h_med": 19.41, "ttk_b_heavy": 1.83, "stk_b_heavy": 8, "acc_b_heavy": 50.47, "ttk_h_heavy": 0.78, "stk_h_heavy": 4, "acc_h_heavy": 25.23, "last_update": "Ver. 11.0.0", "status": "Verified", "notes": "Max bullet dispersion when firing from the hip is 7.5. Default hip fire dispersion when firing from the hip while standing is 1.8. Default dispersion when firing from the hip while moving is 2.2."}, {"cls": "heavy", "name": "BFR TITAN", "meta": true, "meta_pending": false, "type": "Handgun", "firing_mode": "Single", "dmg_body": 95, "dmg_head": 142.5, "dmg_env": 95, "rpm": 80.5, "mag": 5, "rt_tactical": null, "rt_empty": 5, "dd_min": 25, "dd_max": 40, "dd_mod": 70, "burst_shots": null, "burst_delay": null, "dpm_body": 475, "dpm_head": 712.5, "dps_body": 127.46, "dps_head": 191.19, "ttk_b_light": 0.75, "stk_b_light": 2, "acc_b_light": 36.84, "ttk_h_light": 0.75, "stk_h_light": 2, "acc_h_light": 24.56, "ttk_b_med": 1.49, "stk_b_med": 3, "acc_b_med": 52.63, "ttk_h_med": 0.75, "stk_h_med": 2, "acc_h_med": 35.09, "ttk_b_heavy": 2.24, "stk_b_heavy": 4, "acc_b_heavy": 68.42, "ttk_h_heavy": 1.49, "stk_h_heavy": 3, "acc_h_heavy": 45.61, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": ""}, {"cls": "heavy", "name": "FLAMETHROWER", "meta": false, "meta_pending": false, "type": "Miscellaneous", "firing_mode": "Automatic", "dmg_body": 30, "dmg_head": null, "dmg_env": 2, "rpm": 170, "mag": 30, "rt_tactical": 3.55, "rt_empty": 3.55, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": null, "burst_delay": null, "dpm_body": 900, "dpm_head": null, "dps_body": 85, "dps_head": null, "ttk_b_light": 1.76, "stk_b_light": 6, "acc_b_light": 19.44, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 2.82, "stk_b_med": 9, "acc_b_med": 27.78, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 3.53, "stk_b_heavy": 11, "acc_b_heavy": 36.11, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 12.7.0", "status": "Verified", "notes": "Max. damage from burning is 45 per \"on fire\". Damage per burning tick is 15. The heat gained per tick is 60 (not the damage itself, it is a gauge)"}, {"cls": "heavy", "name": "KS-23", "meta": true, "meta_pending": false, "type": "Shotgun", "firing_mode": "Single", "dmg_body": 100, "dmg_head": null, "dmg_env": 1000, "rpm": 78, "mag": 6, "rt_tactical": null, "rt_empty": 5.55, "dd_min": 12, "dd_max": 22, "dd_mod": 58, "burst_shots": null, "burst_delay": null, "dpm_body": 600, "dpm_head": null, "dps_body": 130, "dps_head": null, "ttk_b_light": 0.77, "stk_b_light": 2, "acc_b_light": 29.17, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 1.54, "stk_b_med": 3, "acc_b_med": 41.67, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 2.31, "stk_b_heavy": 4, "acc_b_heavy": 54.17, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": "Shots are hitscan within 25m, and then they become projectiles afterwards (with a projectile velocity of 280 m/s).  Firing the weapon will cancel the reload animation."}, {"cls": "heavy", "name": "LEWIS GUN", "meta": true, "meta_pending": false, "type": "LMG", "firing_mode": "Automatic", "dmg_body": 23, "dmg_head": 34.5, "dmg_env": 12, "rpm": 520, "mag": 47, "rt_tactical": 3.25, "rt_empty": 3.55, "dd_min": 35, "dd_max": 40, "dd_mod": 67, "burst_shots": null, "burst_delay": null, "dpm_body": 1081, "dpm_head": 1621.5, "dps_body": 199.33, "dps_head": 299, "ttk_b_light": 0.81, "stk_b_light": 8, "acc_b_light": 16.19, "ttk_h_light": 0.58, "stk_h_light": 6, "acc_h_light": 10.79, "ttk_b_med": 1.15, "stk_b_med": 11, "acc_b_med": 23.13, "ttk_h_med": 0.81, "stk_h_med": 8, "acc_h_med": 15.42, "ttk_b_heavy": 1.62, "stk_b_heavy": 15, "acc_b_heavy": 30.06, "ttk_h_heavy": 1.04, "stk_h_heavy": 10, "acc_h_heavy": 20.04, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": ""}, {"cls": "heavy", "name": "M134 MINIGUN", "meta": false, "meta_pending": false, "type": "HMG", "firing_mode": "Automatic", "dmg_body": 11, "dmg_head": 14.63, "dmg_env": 35, "rpm": 1500, "mag": 300, "rt_tactical": 5, "rt_empty": 5.25, "dd_min": 30, "dd_max": 50, "dd_mod": 53, "burst_shots": null, "burst_delay": null, "dpm_body": 3300, "dpm_head": 4389, "dps_body": 275, "dps_head": 365.75, "ttk_b_light": 0.6, "stk_b_light": 16, "acc_b_light": 5.3, "ttk_h_light": 0.44, "stk_h_light": 12, "acc_h_light": 3.99, "ttk_b_med": 0.88, "stk_b_med": 23, "acc_b_med": 7.58, "ttk_h_med": 0.68, "stk_h_med": 18, "acc_h_med": 5.7, "ttk_b_heavy": 1.16, "stk_b_heavy": 30, "acc_b_heavy": 9.85, "ttk_h_heavy": 0.88, "stk_h_heavy": 23, "acc_h_heavy": 7.4, "last_update": "Ver. 12.7.0", "status": "Verified", "notes": "TTK assumes a full ramp-up to max. fire rate.  Major levels of spread make it 100% accurate only at close range (within ~5m).  Spin-up time until minimum fire rate (500 RPM) is 0.90s.  Spin-up time until maximum fire rate is 1.60s. Aiming/crouch movement speed is 1.38m/s."}, {"cls": "heavy", "name": "M60", "meta": false, "meta_pending": false, "type": "LMG", "firing_mode": "Automatic", "dmg_body": 20, "dmg_head": 30, "dmg_env": 9, "rpm": 600, "mag": 70, "rt_tactical": 3.55, "rt_empty": 3.55, "dd_min": 25, "dd_max": 35, "dd_mod": 50, "burst_shots": null, "burst_delay": null, "dpm_body": 1400, "dpm_head": 2100, "dps_body": 200, "dps_head": 300, "ttk_b_light": 0.8, "stk_b_light": 9, "acc_b_light": 12.5, "ttk_h_light": 0.5, "stk_h_light": 6, "acc_h_light": 8.33, "ttk_b_med": 1.2, "stk_b_med": 13, "acc_b_med": 17.86, "ttk_h_med": 0.8, "stk_h_med": 9, "acc_h_med": 11.9, "ttk_b_heavy": 1.6, "stk_b_heavy": 17, "acc_b_heavy": 23.21, "ttk_h_heavy": 1, "stk_h_heavy": 11, "acc_h_heavy": 15.48, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": ""}, {"cls": "heavy", "name": "MGL-32", "meta": false, "meta_pending": false, "type": "Grenade Launcher", "firing_mode": "Single", "dmg_body": 97, "dmg_head": null, "dmg_env": 300, "rpm": 90, "mag": 6, "rt_tactical": 2.85, "rt_empty": 3.1, "dd_min": null, "dd_max": null, "dd_mod": null, "burst_shots": null, "burst_delay": null, "dpm_body": 582, "dpm_head": null, "dps_body": 145.5, "dps_head": null, "ttk_b_light": 0.67, "stk_b_light": 2, "acc_b_light": 30.07, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 1.33, "stk_b_med": 3, "acc_b_med": 42.96, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 2, "stk_b_heavy": 4, "acc_b_heavy": 55.84, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": "Rounds detonate on impact after the 1st bounce. Maximum fuse time = 2.5s. Explosion inner radius = 2m. Damage modifier at the edge of the inner blast radius is 90% and outer blast radius is 12%."}, {"cls": "heavy", "name": "SA1216", "meta": false, "meta_pending": false, "type": "Shotgun", "firing_mode": "Automatic/Single", "dmg_body": 72, "dmg_head": null, "dmg_env": 12, "rpm": 190, "mag": null, "rt_tactical": 2.35, "rt_empty": null, "dd_min": 12.5, "dd_max": 20, "dd_mod": 67, "burst_shots": null, "burst_delay": null, "dpm_body": null, "dpm_head": null, "dps_body": 228, "dps_head": null, "ttk_b_light": 0.63, "stk_b_light": 3, "acc_b_light": 60.76, "ttk_h_light": null, "stk_h_light": null, "acc_h_light": null, "ttk_b_med": 0.95, "stk_b_med": 4, "acc_b_med": 86.81, "ttk_h_med": null, "stk_h_med": null, "acc_h_med": null, "ttk_b_heavy": 1.26, "stk_b_heavy": 5, "acc_b_heavy": 112.85, "ttk_h_heavy": null, "stk_h_heavy": null, "acc_h_heavy": null, "last_update": "Ver. 12.0.0", "status": "Verified", "notes": "Quick reload triggers when you have emptied a magazine, and when you have a \"quick magazine\" available (indicated by the bars near your ammo count). Otherwise, a normal reload will occur. REQ ACC is only taking into account first charger (not the full magazine)"}, {"cls": "heavy", "name": "SHAK-50", "meta": true, "meta_pending": false, "type": "Assault Riffle", "firing_mode": "Automatic", "dmg_body": 30, "dmg_head": 45, "dmg_env": 14, "rpm": 420, "mag": 20, "rt_tactical": 2.4, "rt_empty": 3.2, "dd_min": 15, "dd_max": 25, "dd_mod": 67, "burst_shots": null, "burst_delay": null, "dpm_body": 600, "dpm_head": 900, "dps_body": 210, "dps_head": 315, "ttk_b_light": 0.71, "stk_b_light": 6, "acc_b_light": 29.17, "ttk_h_light": 0.43, "stk_h_light": 4, "acc_h_light": 19.44, "ttk_b_med": 1.14, "stk_b_med": 9, "acc_b_med": 41.67, "ttk_h_med": 0.71, "stk_h_med": 6, "acc_h_med": 27.78, "ttk_b_heavy": 1.43, "stk_b_heavy": 11, "acc_b_heavy": 54.17, "ttk_h_heavy": 1, "stk_h_heavy": 8, "acc_h_heavy": 36.11, "last_update": "Ver. 7.3.0", "status": "Verified", "notes": "Shoots 2 bullets per round, spread out horizontally, each dealing 15 damage."}];
+let W = LATEST;
 const $ = s => document.querySelector(s);
-function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function selfTTK(w){ return w.cls==="light" ? w.ttk_b_light : w.cls==="medium" ? w.ttk_b_med : w.ttk_b_heavy; }
-function stkSelf(w){ return w.cls==="light" ? w.stk_b_light : w.cls==="medium" ? w.stk_b_med : w.stk_b_heavy; }
+const CLS_LABEL = {light:"Light",medium:"Medium",heavy:"Heavy"};
+const CC = {light:"var(--c-light)",medium:"var(--c-medium)",heavy:"var(--c-heavy)"};
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = v => v==null?"-":(typeof v=="number"?(Math.round(v*100)/100).toString():String(v));
+function effDps(w,head){ const d=head?w.dps_head:w.dps_body, dmg=head?w.dmg_head:w.dmg_body; if(d==null) return null;
+  if(w.burst_shots!=null&&w.burst_delay!=null&&w.rpm>0&&w.burst_shots>1&&dmg!=null){ const shot=60/w.rpm, cycle=(w.burst_shots-1)*shot+w.burst_delay; if(cycle>0) return (w.burst_shots*dmg)/cycle; } return d; }
+function magDmg(w){ return (w.dmg_body!=null&&w.mag!=null)? w.dmg_body*w.mag : null; }
+const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>';
+const FIELD_LABELS = {
+  dmg_body:"Damage body", dmg_head:"Damage head", dmg_env:"Damage env",
+  rpm:"RPM", mag:"Magazine", rt_tactical:"RT tactical (s)", rt_empty:"RT empty (s)",
+  dd_min:"DD min range (m)", dd_max:"DD max range (m)", dd_mod:"DD modifier @ max",
+  burst_shots:"Shots per burst", burst_delay:"Burst delay (s)",
+  dpm_body:"DPM body", dpm_head:"DPM head", dps_body:"DPS body", dps_head:"DPS head",
+  ttk_b_light:"TTK body vs Light (s)", stk_b_light:"STK body vs Light", acc_b_light:"REQ ACC body vs Light",
+  ttk_h_light:"TTK head vs Light (s)", stk_h_light:"STK head vs Light", acc_h_light:"REQ ACC head vs Light",
+  ttk_b_med:"TTK body vs Medium (s)", stk_b_med:"STK body vs Medium", acc_b_med:"REQ ACC body vs Medium",
+  ttk_h_med:"TTK head vs Medium (s)", stk_h_med:"STK head vs Medium", acc_h_med:"REQ ACC head vs Medium",
+  ttk_b_heavy:"TTK body vs Heavy (s)", stk_b_heavy:"STK body vs Heavy", acc_b_heavy:"REQ ACC body vs Heavy",
+  ttk_h_heavy:"TTK head vs Heavy (s)", stk_h_heavy:"STK head vs Heavy", acc_h_heavy:"REQ ACC head vs Heavy"};
 
-/* ---------- state (initialized from URL hash) ---------- */
-const state = { cls:"all", q:"", sort:"name", cmp:[], vsCls:"own" };
-(function readURL(){
-  const h = location.hash.slice(1);
-  if (!h) return;
-  const p = new URLSearchParams(h);
-  const c = p.get("cls"), q = p.get("q"), s = p.get("sort"), cmp = p.get("cmp");
-  if (["all","light","medium","heavy"].includes(c)) state.cls = c;
-  if (q) state.q = q.toLowerCase();
-  if (["name","dps_body","dpm_body","rpm","ttk","rt_tactical"].includes(s)) state.sort = s;
-  if (cmp) state.cmp = cmp.split("|").filter(n => W.some(w=>w.name===n)).slice(0,2);
-})();
-function syncURL(){
-  const p = new URLSearchParams();
-  if (state.cls!=="all") p.set("cls",state.cls);
-  if (state.q) p.set("q",state.q);
-  if (state.sort!=="name") p.set("sort",state.sort);
-  if (state.cmp.length) p.set("cmp",state.cmp.join("|"));
-  const s = p.toString();
-  history.replaceState(null,"", s ? "#"+s : location.pathname+location.search);
+const state = {cls:"all", q:"", sort:"rank", cmp:[]};
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el,to){ if(RM||to==null){el.textContent=to;return;} const t0=performance.now();
+  const step=now=>{ const k=Math.min(1,(now-t0)/700); el.textContent=Math.round(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); }
+
+function renderHero(){
+  const meta = W.filter(w=>w.meta).length, ver = W.filter(w=>w.status==="Verified").length;
+  const vs=[...VERSIONS].sort(cmpVersions);
+  $("#verbadge").textContent = "VER "+vs[vs.length-1];
+  $("#statstrip").innerHTML =
+    `<span class="stat"><b>${W.length}</b><span>weapons</span></span>`+
+    `<span class="stat meta"><b>${meta}</b><span>meta</span></span>`+
+    `<span class="stat"><b>${ver}</b><span>verified</span></span>`+
+    `<span class="stat"><b>${vs.length}</b><span>snapshots</span></span>`;
+  $("#statstrip").querySelectorAll("b").forEach(b=>countUp(b, parseInt(b.textContent,10)||0));
 }
 
-/* ---------- parsing (mirrors the build-time pipeline) ---------- */
+function renderTabs(){
+  const counts = {all:W.length}; for(const c of ["light","medium","heavy"]) counts[c]=W.filter(w=>w.cls===c).length;
+  $("#tabs").innerHTML = ["all","light","medium","heavy"].map(k=>
+    `<button class="tab ${state.cls===k?"active":""}" data-k="${k}">${k==="all"?"All":CLS_LABEL[k]}<small>${counts[k]}</small></button>`).join("");
+}
+$("#tabs").addEventListener("click",e=>{ const b=e.target.closest(".tab"); if(!b) return; state.cls=b.dataset.k; renderTabs(); renderRoster(); syncURL(); });
+$("#q").addEventListener("input",e=>{ state.q=e.target.value.toLowerCase(); renderRoster(); syncURL(); });
+$("#sort").addEventListener("change",e=>{ state.sort=e.target.value; renderRoster(); syncURL(); });
+
+function sortList(list){
+  const s=state.sort, by={
+    rank:(a,b)=>(effDps(b)||0)-(effDps(a)||0),
+    name:(a,b)=>a.name.localeCompare(b.name),
+    cls:(a,b)=>a.cls.localeCompare(b.cls)||a.name.localeCompare(b.name),
+    ttk:(a,b)=>(a["ttk_b_"+a.cls]??99)-(b["ttk_b_"+b.cls]??99),
+    rpm:(a,b)=>(b.rpm||0)-(a.rpm||0)};
+  return [...list].sort(by[s]);
+}
+function renderRoster(){
+  const list = sortList(W.filter(w=>(state.cls==="all"||w.cls===state.cls)&&(!state.q||w.name.toLowerCase().includes(state.q)||(w.type||"").toLowerCase().includes(state.q))));
+  $("#roster").innerHTML = list.map((w,i)=>{
+    const ttk=w["ttk_b_"+w.cls];
+    return `<div class="row ${state.cmp.includes(w.name)?"cmp-on":""}" style="--cc:${CC[w.cls]};--i:${Math.min(i,24)}" data-name="${esc(w.name)}">
+      <span class="rank">${String(i+1).padStart(2,"0")}</span>
+      <div class="rhead">
+        <div class="rline"><span class="rname" data-act="detail">${esc(w.name)}</span>
+        ${w.meta?`<span class="meta-badge">${STAR}Meta${w.meta_pending?"?":""}</span>`:""}</div>
+        <p class="rsub">${CLS_LABEL[w.cls]} · ${esc(w.type||"?")} · ${esc(w.firing_mode||"-")}</p>
+      </div>
+      <div class="rbadges">
+        <span class="pill ${w.status==="Verified"?"verified":"unver"}">${w.status==="Verified"?"Verified":"Unverified"}</span>
+      </div>
+      <div class="rs"><span class="k">DPS body</span><span class="v">${fmt(effDps(w))}</span></div>
+      <div class="rs"><span class="k">RPM</span><span class="v">${fmt(w.rpm)}</span></div>
+      <div class="rs"><span class="k">Magazine</span><span class="v">${fmt(w.mag)}</span></div>
+      <div class="rs"><span class="k">TTK ${CLS_LABEL[w.cls]}</span><span class="v">${ttk==null?"-":ttk.toFixed(2)+"<small>s</small>"}</span></div>
+      <div class="ract">
+        <button class="btn" data-act="cmp">${state.cmp.includes(w.name)?"Remove":"Compare"}</button>
+        <button class="btn solid" data-act="detail">Details</button>
+      </div>
+    </div>`;}).join("")||'<p style="color:var(--muted);padding:20px">No weapons match.</p>';
+}
+$("#roster").addEventListener("click",e=>{
+  const row=e.target.closest(".row"); if(!row) return;
+  const name=row.dataset.name, act=e.target.dataset.act;
+  if(act==="detail") openDetail(name);
+  else if(act==="cmp") toggleCmp(name);
+});
+
+function fullRows(w){
+  return [["Class",CLS_LABEL[w.cls]],["Type",w.type],["Firing mode",w.firing_mode],
+    ["Damage body",w.dmg_body],["Damage head",w.dmg_head],["Damage env",w.dmg_env],
+    ["RPM",w.rpm],["Magazine",w.mag],["RT tactical (s)",w.rt_tactical],["RT empty (s)",w.rt_empty],
+    ["DD min (m)",w.dd_min],["DD max (m)",w.dd_max],["DD modifier @ max",w.dd_mod],
+    ["Shots per burst",w.burst_shots],["Burst delay (s)",w.burst_delay],
+    ["DPM body",w.dpm_body],["DPM head",w.dpm_head],["DPS body (eff.)",effDps(w)],["DPS head (eff.)",effDps(w,true)],
+    ["TTK body vs Light",w.ttk_b_light],["STK body vs Light",w.stk_b_light],["REQ ACC body vs Light",w.acc_b_light],
+    ["TTK head vs Light",w.ttk_h_light],["TTK body vs Medium",w.ttk_b_med],["STK body vs Medium",w.stk_b_med],
+    ["TTK body vs Heavy",w.ttk_b_heavy],["STK body vs Heavy",w.stk_h_heavy]];
+}
+function openModal(html){ $("#modal-panel").innerHTML=html; $("#modal").classList.add("open"); }
+function closeModal(){ $("#modal").classList.remove("open"); }
+$("#modal").addEventListener("click",e=>{ if(e.target.id==="modal"||e.target.closest(".close-x")) closeModal(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
+function openDetail(name){
+  const w=W.find(x=>x.name===name); if(!w) return;
+  openModal(`<div class="modal-head"><span class="wname">${esc(w.name)}</span>
+    ${w.meta?`<span class="meta-badge">${STAR}Meta${w.meta_pending?"?":""}</span>`:""}
+    <button class="close-x" aria-label="Close">✕</button></div>
+    <table class="ft"><tbody>${fullRows(w).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${fmt(v)}</td></tr>`).join("")}</tbody></table>
+    ${w.notes?`<div class="notes">${esc(w.notes)}</div>`:""}
+    <div class="upd">Last update: ${esc(w.last_update||"-")} · ${esc(w.status||"")}</div>`);
+}
+
+function syncCmp(){
+  document.querySelectorAll("#roster .row").forEach(r=>{
+    const on=state.cmp.includes(r.dataset.name);
+    r.classList.toggle("cmp-on",on);
+    const b=r.querySelector('[data-act="cmp"]'); if(b) b.textContent=on?"Remove":"Compare";
+  });
+}
+function toggleCmp(name){
+  const i=state.cmp.indexOf(name);
+  if(i>=0) state.cmp.splice(i,1); else { if(state.cmp.length>=2) state.cmp.shift(); state.cmp.push(name); }
+  renderTray(); syncCmp(); syncURL();
+}
+function renderTray(){
+  $("#tray").hidden = state.cmp.length===0;
+  $("#tray-chips").innerHTML = state.cmp.map(n=>`<span class="chip">${esc(n)}</span>`).join("");
+  $("#tray-go").disabled = state.cmp.length<2;
+}
+$("#tray-clear").addEventListener("click",()=>{ state.cmp=[]; renderTray(); syncCmp(); syncURL(); });
+$("#tray-go").addEventListener("click",()=>{ if(state.cmp.length===2) openCompare(state.cmp[0],state.cmp[1]); });
+function openCompare(na,nb){
+  const a=W.find(x=>x.name===na), b=W.find(x=>x.name===nb); if(!a||!b) return;
+  const rows=[["DPS body (eff.)",effDps(a),effDps(b),true],["DPS head (eff.)",effDps(a,true),effDps(b,true),true],
+    ["RPM",a.rpm,b.rpm,true],["Damage body",a.dmg_body,b.dmg_body,true],["Damage head",a.dmg_head,b.dmg_head,true],
+    ["Magazine",a.mag,b.mag,true],["DPM body",a.dpm_body,b.dpm_body,true],
+    ["RT tactical (s)",a.rt_tactical,b.rt_tactical,false],["RT empty (s)",a.rt_empty,b.rt_empty,false],
+    ["TTK body vs Light",a.ttk_b_light,b.ttk_b_light,false],["TTK body vs Medium",a.ttk_b_med,b.ttk_b_med,false],
+    ["TTK body vs Heavy",a.ttk_b_heavy,b.ttk_b_heavy,false]];
+  openModal(`<div class="modal-head"><span class="wname">${esc(a.name)}</span>
+    <span style="color:var(--faint);font-size:13px;letter-spacing:.2em">VS</span>
+    <span class="wname">${esc(b.name)}</span><button class="close-x" aria-label="Close">✕</button></div>
+    <table class="ct"><thead><tr><th>Stat</th><th>${esc(a.name)} · ${CLS_LABEL[a.cls]}</th><th>${esc(b.name)} · ${CLS_LABEL[b.cls]}</th></tr></thead><tbody>
+    ${rows.map(([k,va,vb,hi])=>{ const wa=va!=null&&(vb==null|| (hi? va>vb : va<vb)), wb2=vb!=null&&(va==null|| (hi? vb>va : vb<va));
+      return `<tr><td>${esc(k)}</td><td class="${wa?"win":""}">${fmt(va)}</td><td class="${wb2?"win":""}">${fmt(vb)}</td></tr>`;}).join("")}
+    </tbody></table>`);
+}
+
+const tip=$("#tip"); let pts=[], quadT=1, quadRAF=null;
+function animQuad(){ if(RM){ drawQuad(); return; } const t0=performance.now(); cancelAnimationFrame(quadRAF);
+  const step=now=>{ quadT=Math.min(1,(now-t0)/750); drawQuad(); if(quadT<1) quadRAF=requestAnimationFrame(step); };
+  quadRAF=requestAnimationFrame(step); }
+let yMode="heavy";
+function drawQuad(){
+  const cv=$("#quad"), dpr=window.devicePixelRatio||1, Wp=cv.clientWidth, Hp=cv.clientHeight;
+  cv.width=Wp*dpr; cv.height=Hp*dpr; const ctx=cv.getContext("2d"); ctx.scale(dpr,dpr);
+  const pad={l:56,r:18,t:18,b:44};
+  const yf=w=>yMode==="own"?w["ttk_b_"+(w.cls==="medium"?"med":w.cls)]:w["ttk_b_"+(yMode==="medium"?"med":yMode)];
+  const data=W.map(w=>({w,x:magDmg(w),y:yf(w)})).filter(p=>p.y!=null&&p.x!=null);
+  const xmax=Math.max(...data.map(p=>p.x))*1.06, ymax=Math.max(...data.map(p=>p.y))*1.1;
+  const mx=pad.l+(Wp-pad.l-pad.r)*.5, my=pad.t+(Hp-pad.t-pad.b)*.5;
+  ctx.strokeStyle="rgba(255,255,255,.08)"; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(mx,pad.t); ctx.lineTo(mx,Hp-pad.b); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad.l,my); ctx.lineTo(Wp-pad.r,my); ctx.stroke();
+  ctx.fillStyle="rgba(255,255,255,.28)"; ctx.font="700 11px 'Saira Extra Condensed'";
+  ctx.textAlign="right"; ctx.fillText("HIGH DMG/MAG · FAST TTK",Wp-pad.r-8,pad.t+16);
+  ctx.textAlign="left"; ctx.fillText("LOW DMG/MAG · FAST TTK",pad.l+8,pad.t+16);
+  ctx.textAlign="right"; ctx.fillText("HIGH DMG/MAG · SLOW TTK",Wp-pad.r-8,Hp-pad.b-10);
+  ctx.textAlign="left"; ctx.fillText("LOW DMG/MAG · SLOW TTK",pad.l+8,Hp-pad.b-10);
+  ctx.fillStyle="#77777E"; ctx.font="11px Saira";
+  for(let i=0;i<=4;i++){ const gx=pad.l+(Wp-pad.l-pad.r)*i/4;
+    ctx.textAlign="center"; ctx.fillText(Math.round(xmax*i/4),gx,Hp-pad.b+18); }
+  for(let i=0;i<=4;i++){ const gy=pad.t+(Hp-pad.t-pad.b)*i/4;
+    ctx.textAlign="right"; ctx.fillText((ymax*(1-i/4)).toFixed(1)+"s",pad.l-8,gy+4); }
+  ctx.textAlign="center"; ctx.fillStyle="#A9A9B0"; ctx.fillText("DMG PER MAG →",Wp/2,Hp-8);
+  ctx.save(); ctx.translate(14,Hp/2+40); ctx.rotate(-Math.PI/2); ctx.fillText({light:"TTK VS LIGHT",medium:"TTK VS MEDIUM",heavy:"TTK VS HEAVY",own:"TTK VS OWN CLASS"}[yMode]+" (LOWER = BETTER)",0,0); ctx.restore();
+  pts=[];
+  for(const [i,p] of data.entries()){ const px=pad.l+(Wp-pad.l-pad.r)*(p.x/xmax), py=pad.t+(Hp-pad.t-pad.b)*(1-p.y/ymax);
+    const col=getComputedStyle(document.documentElement).getPropertyValue("--c-"+p.w.cls).trim();
+    const k=RM?1:Math.max(0,Math.min(1,quadT*1.6-(i/data.length)*.6));
+    const r=(p.w.meta?6:4.5)*(0.2+0.8*k);
+    if(k<=0) continue;
+    ctx.beginPath(); ctx.arc(px,py,r,0,7); ctx.fillStyle=col; ctx.globalAlpha=.95*k; ctx.fill(); ctx.globalAlpha=1;
+    if(p.w.meta&&k>.6){ ctx.beginPath(); ctx.arc(px,py,9.5,0,7); ctx.strokeStyle="#F4C14D"; ctx.lineWidth=2; ctx.stroke(); }
+    pts.push({px,py,p}); }
+}
+function quadHit(e){ const r=$("#quad").getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
+  let best=null,bd=160; for(const q of pts){ const d=(q.px-mx)**2+(q.py-my)**2; if(d<bd){bd=d;best=q;} } return best; }
+$("#quad").addEventListener("mousemove",e=>{
+  const best=quadHit(e);
+  if(best){ tip.style.display="block"; tip.style.left=(e.clientX+14)+"px"; tip.style.top=(e.clientY-10)+"px";
+    tip.innerHTML=`<b>${esc(best.p.w.name)}</b> (${CLS_LABEL[best.p.w.cls]})<br>TTK: ${best.p.y.toFixed(2)}s · DMG/MAG: ${Math.round(best.p.x)}`;
+    $("#quad").style.cursor="pointer"; } else { tip.style.display="none"; $("#quad").style.cursor="default"; }
+});
+$("#quad").addEventListener("mouseleave",()=>tip.style.display="none");
+$("#quad").addEventListener("click",e=>{ const best=quadHit(e); if(best) toggleCmp(best.p.w.name); });
+window.addEventListener("resize",drawQuad);
+const YMODES=[["y-light","light"],["y-med","medium"],["y-heavy","heavy"],["y-own","own"]];
+function setYMode(m){ if(yMode===m) return; yMode=m; quadT=1;
+  for(const [id,mm] of YMODES) $("#"+id).classList.toggle("on",mm===m);
+  drawQuad(); }
+for(const [id,mm] of YMODES) $("#"+id).addEventListener("click",()=>setYMode(mm));
+
+function rankRows(list,key,asc,max){
+  const get=typeof key==="function"?key:(w=>w[key]);
+  if(max==null){ const vals=list.map(get).filter(v=>v!=null); max=Math.max(...vals)||1; }
+  return list.filter(w=>get(w)!=null).sort((a,b)=>asc?get(a)-get(b):get(b)-get(a)).map(w=>{
+    const pct=(get(w)/max*100).toFixed(1);
+    return `<div class="rk" style="--cc:${CC[w.cls]}"><span class="n">${esc(w.name)}${w.meta?` <span class="st">★</span>`:""}</span>
+      <div class="t"><div class="f" style="width:${pct}%"></div></div><span class="v">${fmt(get(w))}</span></div>`;}).join("");
+}
+function renderLists(){
+  const gmax=Math.max(...W.map(magDmg).filter(v=>v!=null))||1;
+  $("#ranklist").innerHTML=["light","medium"].map(c=>
+    `<div class="rkgroup" style="--cc:${CC[c]}">${CLS_LABEL[c]}</div>`+rankRows(W.filter(w=>w.cls===c),magDmg,false,gmax)).join("");
+  $("#ranklist-heavy").innerHTML=rankRows(W.filter(w=>w.cls==="heavy"),magDmg,false,gmax);
+  $("#reloadlist").innerHTML=["light","medium","heavy"].map(c=>
+    `<div class="rkgroup" style="--cc:${CC[c]}">${CLS_LABEL[c]}</div>`+rankRows(W.filter(w=>w.cls===c),"rt_tactical",true)).join("");
+}
+for(const _id of ["#ranklist","#ranklist-heavy"]) $(_id).addEventListener("click",e=>{ const r=e.target.closest(".rk"); if(r) toggleCmp(r.querySelector(".n").textContent.replace("★","").trim()); });
+
+/* ---------- version diff (runtime, from snapshots/) ---------- */
+const DIFF_FIELDS = ["dmg_body","dmg_head","dmg_env","rpm","mag","rt_tactical","rt_empty",
+  "dd_min","dd_max","dd_mod","burst_shots","burst_delay","dpm_body","dpm_head","dps_body","dps_head",
+  "ttk_b_light","stk_b_light","acc_b_light","ttk_h_light","stk_h_light","acc_h_light",
+  "ttk_b_med","stk_b_med","acc_b_med","ttk_h_med","stk_h_med","acc_h_med",
+  "ttk_b_heavy","stk_b_heavy","acc_b_heavy","ttk_h_heavy","stk_h_heavy","acc_h_heavy"];
+const DIFF_DIR = {
+  dmg_body:"up", dmg_head:"up", dmg_env:"up", rpm:"up", mag:"up",
+  rt_tactical:"down", rt_empty:"down",
+  dpm_body:"up", dpm_head:"up", dps_body:"up", dps_head:"up",
+  ttk_b_light:"down", ttk_h_light:"down", ttk_b_med:"down", ttk_h_med:"down", ttk_b_heavy:"down", ttk_h_heavy:"down"
+};
+function cmpVersions(a,b){ const pa=a.split("."), pb=b.split("."); for(let i=0;i<3;i++){ if((pa[i]||0)!==(pb[i]||0)) return (pa[i]||0)-(pb[i]||0);} return 0; }
+const _verCache = {};
+async function getVersion(v){ const top=[...VERSIONS].sort(cmpVersions).slice(-1)[0]; if(v===top) return LATEST; if(_verCache[v]) return _verCache[v]; const r=await fetch("snapshots/ver-"+v+".json"); if(!r.ok) throw new Error("missing "+v); const d=await r.json(); _verCache[v]=d; return d; }
+const diffState={q:"",shown:30,rows:[],a:null,b:null};
+function initDiff(){
+  const vers=[...VERSIONS].sort(cmpVersions);
+  $("#diff-a").innerHTML=$("#diff-b").innerHTML=vers.map(v=>`<option value="${v}">${v}</option>`).join("");
+  if(vers.length>=2){ $("#diff-a").value=vers[0]; $("#diff-b").value=vers[vers.length-1]; $("#diff-go").disabled=false; }
+  else { $("#diff-go").disabled=true; }
+}
+async function runDiff(){
+  const a=$("#diff-a").value, b=$("#diff-b").value;
+  if(!a||!b||a===b){ $("#diff-out").innerHTML='<p class="summary">Pick two <i>different</i> versions.</p>'; return; }
+  let A,B;
+  try{ A=await getVersion(a); B=await getVersion(b); }
+  catch(e){ $("#diff-out").innerHTML='<p class="summary">Could not load version data — the snapshot file for one of these versions is missing.</p>'; return; }
+  const namesB=new Set(B.map(w=>w.name)), namesA=new Set(A.map(w=>w.name));
+  const rows=[];
+  A.forEach(w=>{ const w2=B.find(x=>x.name===w.name);
+    if(!w2){ rows.push({type:"removed",name:w.name,cls:w.cls}); return; }
+    DIFF_FIELDS.forEach(f=>{ const va=w[f], vb=w2[f];
+      if(va!==vb&&(va==null||typeof va=="number")&&(vb==null||typeof vb=="number"))
+        rows.push({type:"change",name:w.name,cls:w2.cls,field:f,va,vb}); }); });
+  B.forEach(w=>{ if(!namesA.has(w.name)) rows.push({type:"added",name:w.name,cls:w.cls}); });
+  diffState.rows=rows; diffState.a=a; diffState.b=b; diffState.shown=30;
+  renderDiff();
+}
+function renderDiff(){
+  const {rows,a:A,b:B}=diffState, q=diffState.q.toLowerCase();
+  const match=s=>!q||String(s).toLowerCase().includes(q);
+  const changes=rows.filter(r=>r.type==="change"&&(match(r.name)||match(FIELD_LABELS[r.field]||r.field)));
+  const added=rows.filter(r=>r.type==="added"&&match(r.name));
+  const removed=rows.filter(r=>r.type==="removed"&&match(r.name));
+  if(!rows.length){ $("#diff-out").innerHTML=`<p class="summary">No stat changes detected between <b>${A}</b> and <b>${B}</b>.</p>`; $("#diff-more").hidden=true; return; }
+  const vis=changes.slice(0,diffState.shown);
+  $("#diff-more").hidden=changes.length<=vis.length;
+  $("#diff-more").textContent=`Show all ${changes.length}`;
+  const dirOf=r=>{ const d=DIFF_DIR[r.field]; if(!d||typeof r.va!=="number"||typeof r.vb!=="number") return null; return d==="up"?(r.vb>r.va):(r.vb<r.va); };
+  const arrow=r=>{ const g=dirOf(r); if(g===null) return ""; return ` <span class="${g?"up":"down"}">${g?"▲":"▼"}</span>`; };
+  $("#diff-out").innerHTML =
+    `<p class="summary"><b>${A}</b> → <b>${B}</b>: ${changes.length} stat change${changes.length===1?"":"s"}${q?` matching “${esc(diffState.q)}”`:""} · <span class="up">+${added.length} added</span> · <span class="down">−${removed.length} removed</span></p>
+    <table class="dt"><thead><tr><th>Weapon</th><th>Field</th><th>${A}</th><th>${B}</th></tr></thead><tbody>
+    ${vis.map(r=>{ const g=dirOf(r); return `<tr><td><span class="cls-dot" style="background:${CC[r.cls]}"></span>${esc(r.name)}</td>
+      <td style="color:var(--muted)">${esc(FIELD_LABELS[r.field]||r.field)}</td><td>${fmt(r.va)}</td>
+      <td class="chg ${g===null?"":(g?"good":"bad")}">${fmt(r.vb)}${arrow(r)}</td></tr>`; }).join("")}
+    ${added.map(r=>`<tr><td><span class="cls-dot" style="background:${CC[r.cls]}"></span>${esc(r.name)}</td><td>-</td><td>-</td><td>Added in ${B}</td></tr>`).join("")}
+    ${removed.map(r=>`<tr><td><span class="cls-dot" style="background:${CC[r.cls]}"></span>${esc(r.name)}</td><td>-</td><td>-</td><td>Removed in ${B}</td></tr>`).join("")}
+    </tbody></table>`;
+}
+$("#diff-q").addEventListener("input",e=>{ diffState.q=e.target.value; diffState.shown=30; renderDiff(); });
+$("#diff-more").addEventListener("click",()=>{ diffState.shown+=60; renderDiff(); });
+$("#diff-go").addEventListener("click",runDiff);
+
+/* ---------- URL state ---------- */
+function readURLState(){
+  const h=location.hash.slice(1); if(!h) return;
+  const p=new URLSearchParams(h);
+  const c=p.get("cls"), q=p.get("q"), s=p.get("sort"), cmp=p.get("cmp");
+  if(["all","light","medium","heavy"].includes(c)) state.cls=c;
+  if(q){ state.q=q.toLowerCase(); $("#q").value=q; }
+  if(["rank","name","cls","ttk","rpm"].includes(s)) state.sort=s;
+  if(cmp) state.cmp=cmp.split("|").filter(n=>W.some(w=>w.name===n)).slice(0,2);
+}
+function syncURL(){
+  const p=new URLSearchParams();
+  if(state.cls!=="all") p.set("cls",state.cls);
+  if(state.q) p.set("q",state.q);
+  if(state.sort!=="rank") p.set("sort",state.sort);
+  if(state.cmp.length) p.set("cmp",state.cmp.join("|"));
+  const s=p.toString();
+  history.replaceState(null,"",s?"#"+s:location.pathname+location.search);
+}
+
+/* ---------- live sheet sync (mirrors the build-time pipeline) ---------- */
 function parseCSV(text){
   const rows=[]; let row=[], cur="", inQ=false;
   for(let i=0;i<text.length;i++){
     const c=text[i];
     if(inQ){ if(c==='"'){ if(text[i+1]==='"'){cur+=c;i++;} else inQ=false; } else cur+=c; }
     else{ if(c==='"') inQ=true;
-      else if(c===","){ row.push(cur); cur=""; }
-      else if(c==="\n"){ row.push(cur); cur=""; rows.push(row); row=[]; }
-      else if(c!=="\r") cur+=c; }
+      else if(c===','){ row.push(cur); cur=""; }
+      else if(c==='\n'){ row.push(cur); cur=""; rows.push(row); row=[]; }
+      else if(c!=='\r') cur+=c; }
   }
   row.push(cur); rows.push(row);
   return rows;
@@ -336,407 +667,27 @@ function parseWeapons(rows){
   }
   return out;
 }
-
-
-const CLS_LABEL = {light:"Light", medium:"Medium", heavy:"Heavy"};
-function fmt(v, pct){
-  if (v === null || v === "") return "-";
-  let s = (typeof v === "number") ? (Number.isInteger(v) ? String(v) : v.toFixed(2)) : String(v);
-  if (pct && s !== "-") s += "%";
-  return esc(s);
-}
-
-/* ---------- tabs / search / sort ---------- */
-const tabDefs = [["all","All"],["light","Light"],["medium","Medium"],["heavy","Heavy"]];
-function renderTabs(){
-  $("#tabs").innerHTML = tabDefs.map(([k,l]) => {
-    const n = k==="all" ? W.length : W.filter(w=>w.cls===k).length;
-    return `<button class="tab ${k===state.cls?"active":""}" data-k="${k}">${l}<small>${n}</small></button>`;
-  }).join("");
-}
-$("#tabs").addEventListener("click", e => {
-  const b = e.target.closest(".tab"); if(!b) return;
-  state.cls = b.dataset.k; renderAll(); syncURL();
-});
-let searchTimer=null;
-$("#q").addEventListener("input", e => {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(()=>{ state.q = e.target.value.toLowerCase().trim(); render(); syncURL(); },150);
-});
-$("#sort").addEventListener("change", e => { state.sort = e.target.value; render(); syncURL(); });
-
-function sortVal(w, key){
-  if (key === "ttk") return selfTTK(w);
-  if (key === "dps_body") return effDps(w);
-  if (key === "rt_tactical") return w.rt_tactical;
-  const v = w[key];
-  return (v===null||v==="") ? null : v;
-}
-function filtered(){
-  let list = W.filter(w =>
-    (state.cls==="all" || w.cls===state.cls) &&
-    w.name.toLowerCase().includes(state.q));
-  if (state.sort === "name") return list.slice().sort((a,b)=>a.name.localeCompare(b.name));
-  const asc = state.sort==="ttk" || state.sort==="rt_tactical";
-  return list.slice().sort((a,b)=>{
-    const va=sortVal(a,state.sort), vb=sortVal(b,state.sort);
-    if (va===null && vb===null) return a.name.localeCompare(b.name);
-    if (va===null) return 1;
-    if (vb===null) return -1;
-    return asc ? va-vb : vb-va;
-  });
-}
-
-/* ---------- cards ---------- */
-function cardHTML(w){
-  const ttk = selfTTK(w);
-  const statusPill = w.status === "Verified"
-    ? '<span class="pill verified">Verified</span>' : '<span class="pill unver">Under Verification</span>';
-  return `<article class="card ${state.cmp.includes(w.name)?"cmp-on":""}" data-name="${esc(w.name)}">
-    <div class="card-head">
-      <span class="dot d-${w.cls}"></span>
-      <span class="wname">${esc(w.name)}</span>
-      ${w.meta ? `<span class="meta-badge">⭐ META${w.meta_pending?"?":""}</span>` : ""}
-      <span class="wtype">${esc(w.type || "?")}</span>
-    </div>
-    <div class="statgrid">
-      <div class="stat"><span class="k" title="Sustained DPS — for burst weapons, accounts for burst delay">DPS body</span><span class="v">${fmt(effDps(w))}</span></div>
-      <div class="stat"><span class="k">RPM</span><span class="v">${fmt(w.rpm)}</span></div>
-      <div class="stat"><span class="k">Magazine</span><span class="v">${fmt(w.mag)}</span></div>
-      <div class="stat"><span class="k">TTK ${CLS_LABEL[w.cls]}</span><span class="v">${ttk===null||ttk===""?"-":ttk.toFixed(2)+"s"}</span></div>
-    </div>
-    <div class="row-actions">
-      <button class="btn cmp-btn">Compare</button>
-    </div>
-    <details>
-      <summary>Full stats &amp; notes</summary>
-      ${fullTable(w)}
-      ${w.notes ? `<div class="notes">${esc(w.notes)}</div>` : ""}
-      <div class="upd">Last update: ${esc(w.last_update||"-")} · ${statusPill}</div>
-    </details>
-  </article>`;
-}
-function fullTable(w){
-  const sec = (title, rows) => `<tr><th colspan="2" style="color:var(--accent)">${title}</th></tr>` +
-    rows.map(([label,v,pct])=>`<tr><td>${label}</td><td>${fmt(v,pct)}</td></tr>`).join("");
-  return `<table class="full">
-    ${sec("Primary",[
-      ["Damage body",w.dmg_body],["Damage head",w.dmg_head],["Damage env",w.dmg_env],
-      ["RPM",w.rpm],["Magazine",w.mag],
-      ["RT tactical (s)",w.rt_tactical],["RT empty (s)",w.rt_empty],
-      ["DD min range (m)",w.dd_min],["DD max range (m)",w.dd_max],["DD modifier @ max",w.dd_mod]
-    ])}
-    ${sec("Special",[
-      ["Shots per burst",w.burst_shots],["Burst delay (s)",w.burst_delay],
-      ["DPM body",w.dpm_body],["DPM head",w.dpm_head],
-      ["DPS body"+(w.burst_shots?" (eff.)":""),effDps(w)],["DPS head"+(w.burst_shots?" (eff.)":""),effDps(w,true)]
-    ])}
-    ${sec("TTK vs Light",[
-      ["TTK body (s)",w.ttk_b_light],["STK body",w.stk_b_light],["REQ ACC body",w.acc_b_light,true],
-      ["TTK head (s)",w.ttk_h_light],["STK head",w.stk_h_light],["REQ ACC head",w.acc_h_light,true]
-    ])}
-    ${sec("TTK vs Medium",[
-      ["TTK body (s)",w.ttk_b_med],["STK body",w.stk_b_med],["REQ ACC body",w.acc_b_med,true],
-      ["TTK head (s)",w.ttk_h_med],["STK head",w.stk_h_med],["REQ ACC head",w.acc_h_med,true]
-    ])}
-    ${sec("TTK vs Heavy",[
-      ["TTK body (s)",w.ttk_b_heavy],["STK body",w.stk_b_heavy],["REQ ACC body",w.acc_b_heavy,true],
-      ["TTK head (s)",w.ttk_h_heavy],["STK head",w.stk_h_heavy],["REQ ACC head",w.acc_h_heavy,true]
-    ])}
-  </table>`;
-}
-function render(){
-  const list = filtered();
-  $("#grid").innerHTML = list.map(cardHTML).join("") ||
-    '<div style="color:var(--muted);padding:30px;text-align:center">No weapons match.</div>';
-  document.querySelectorAll(".cmp-btn").forEach(b => {
-    b.addEventListener("click", () => toggleCmp(b.closest(".card").dataset.name));
-  });
-}
-function renderStatStrip(){
-  const meta = W.filter(w=>w.meta).length;
-  const ver = W.filter(w=>w.status==="Verified").length;
-  $("#statstrip").innerHTML = `<span class="chip"><b>${W.length}</b>weapons</span><span class="chip"><b>${meta}</b>meta</span><span class="chip"><b>${ver}</b>verified</span>`;
-}
-function renderAll(){ renderTabs(); render(); drawScatter(); drawBars(); renderStatStrip(); }
-
-/* ---------- compare tray / modal ---------- */
-let lastFocus=null;
-function showTrayHint(msg){
-  const h=$("#tray-hint"); h.textContent=msg; h.hidden=false;
-  clearTimeout(h._t); h._t=setTimeout(()=>{ h.hidden=true; },2600);
-}
-function toggleCmp(name){
-  const i = state.cmp.indexOf(name);
-  if (i >= 0) state.cmp.splice(i,1);
-  else {
-    if (state.cmp.length === 2){ state.cmp.shift(); showTrayHint("Only two weapons can be compared — oldest dropped."); }
-    state.cmp.push(name);
-  }
-  render(); updateTray(); syncURL();
-}
-function updateTray(){
-  $("#tray").classList.toggle("show", state.cmp.length > 0);
-  $("#tray-chips").innerHTML = state.cmp.map(n=>`<span class="chip">${esc(n)}</span>`).join("");
-  $("#tray-go").disabled = state.cmp.length < 2;
-}
-$("#tray-clear").addEventListener("click", () => { state.cmp = []; render(); updateTray(); syncURL(); });
-$("#tray-go").addEventListener("click", openCompare);
-
-const CMP_ROWS = [
-  ["Damage (body)", w=>w.dmg_body, true],["Damage (head)", w=>w.dmg_head, true],["Damage (env)", w=>w.dmg_env, true],
-  ["RPM", w=>w.rpm, true],["Magazine", w=>w.mag, true],
-  ["RT tactical (s)", w=>w.rt_tactical, false],["RT empty (s)", w=>w.rt_empty, false],
-  ["DPM body", w=>w.dpm_body, true],["DPM head", w=>w.dpm_head, true],
-  ["DPS body", w=>effDps(w), true],["DPS head", w=>effDps(w,true), true],
-  ["TTK (own class)", w=>selfTTK(w), false],["STK (own class)", w=>stkSelf(w), false]
-];
-function openCompare(){
-  const [a,b] = state.cmp.map(n => W.find(w=>w.name===n));
-  if (!a || !b) return;
-  const rows = CMP_ROWS.map(([label,get,higher]) => {
-    const va=get(a), vb=get(b);
-    let clsA="", clsB="";
-    if (va!==null && vb!==null && typeof va==="number" && typeof vb==="number"){
-      const aBetter = higher ? va>vb : va<vb;
-      const bBetter = higher ? vb>va : vb<va;
-      clsA = aBetter&&!bBetter ? "good" : (bBetter&&!aBetter ? "bad":"");
-      clsB = bBetter&&!aBetter ? "good" : (aBetter&&!bBetter ? "bad":"");
-    }
-    return `<tr><td>${label}</td><td class="${clsA}">${fmt(va)}</td><td class="${clsB}">${fmt(vb)}</td></tr>`;
-  }).join("");
-  const st = w => w.cls==="light"?"Light":w.cls==="medium"?"Medium":"Heavy";
-  $("#modal-panel").innerHTML = `
-    <div class="modal-head">
-      <span class="wname" id="modal-title">${esc(a.name)} <span style="color:var(--muted);font-size:14px">vs</span> ${esc(b.name)}</span>
-      <button class="close-x" id="mclose" aria-label="Close compare view">✕</button>
-    </div>
-    <table class="cmp"><thead><tr><th>Stat</th><th>${esc(a.name)} (${st(a)})</th><th>${esc(b.name)} (${st(b)})</th></tr></thead>
-    <tbody>${rows}</tbody></table>
-    <p style="color:var(--muted);font-size:11px;margin-top:10px">Green = better for that stat · Red = worse. TTK, reload time and shots-to-kill are “lower is better”.</p>`;
-  $("#modal").classList.add("show");
-  lastFocus=document.activeElement;
-  $("#mclose").addEventListener("click", () => closeModal());
-  $("#mclose").focus();
-}
-function closeModal(){
-  $("#modal").classList.remove("show");
-  if (lastFocus && lastFocus.focus) lastFocus.focus();
-}
-$("#modal").addEventListener("click", e => { if (e.target.id==="modal") closeModal(); });
-document.addEventListener("keydown", e => {
-  if (e.key==="Escape" && $("#modal").classList.contains("show")) closeModal();
-  if (e.key==="Tab" && $("#modal").classList.contains("show")){
-    const panel=$("#modal-panel");
-    const focusables=[...panel.querySelectorAll("button,[href],input,select,textarea,[tabindex]:not([tabindex='-1'])")].filter(el=>!el.disabled);
-    if (!focusables.length) return;
-    const first=focusables[0], last=focusables[focusables.length-1];
-    if (e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
-  }
-});
-
-/* ---------- analytics: scatter ---------- */
-const CLS_COLOR = {light:"#4da3ff", medium:"#b07cff", heavy:"#ff5c5c"};
-let scPts = [];
-function ttkFor(w, vs){ if(vs==="own") return selfTTK(w); if(vs==="light") return w.ttk_b_light; if(vs==="medium") return w.ttk_b_med; if(vs==="heavy") return w.ttk_b_heavy; return null; }
-function effDps(w, head){ const d=head?w.dps_head:w.dps_body; const dmg=head?w.dmg_head:w.dmg_body; if(d==null) return null; if(w.burst_shots!=null && w.burst_delay!=null && w.rpm!=null && w.rpm>0 && w.burst_shots>1 && dmg!=null){ const shot=60/w.rpm; const cycle=(w.burst_shots-1)*shot+w.burst_delay; if(cycle>0) return (w.burst_shots*dmg)/cycle; } return d; }
-function drawScatter(){
-  const cv = $("#scatter");
-  const dpr = window.devicePixelRatio||1;
-  const Wpx = cv.clientWidth, Hpx = cv.clientHeight;
-  cv.width = Wpx*dpr; cv.height = Hpx*dpr;
-  const ctx = cv.getContext("2d"); ctx.scale(dpr,dpr);
-  ctx.clearRect(0,0,Wpx,Hpx);
-  const vs = state.vsCls;
-  const data = W.filter(w => (state.cls==="all"||w.cls===state.cls) && w.dps_body!=null && ttkFor(w,vs)!=null);
-  if (!data.length){ ctx.fillStyle="#aeb7ca"; ctx.font="13px Inter"; ctx.textAlign="left"; ctx.fillText("No data for this filter.", 20, Hpx/2); scPts=[]; return; }
-  const maxX = Math.max(...data.map(w=>ttkFor(w,vs)))*1.15;
-  const maxY = Math.max(...data.map(w=>effDps(w)))*1.15;
-  const L=54, R=14, T=16, B=46;
-  const px = v => L + (v/maxX)*(Wpx-L-R);
-  const py = v => Hpx-B - (v/maxY)*(Hpx-T-B);
-  // grid
-  ctx.strokeStyle="rgba(39,43,58,.6)"; ctx.fillStyle="#aeb7ca"; ctx.font="11px Inter";
-  for(let i=0;i<=5;i++){
-    const gx = L + (Wpx-L-R)*i/5, gy = Hpx-B - (Hpx-T-B)*i/5;
-    ctx.beginPath(); ctx.moveTo(gx,T); ctx.lineTo(gx,Hpx-B); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(L,gy); ctx.lineTo(Wpx-R,gy); ctx.stroke();
-    ctx.textAlign="center";
-    ctx.fillText(String(Math.round(maxX*i/5)), gx, Hpx-B+16);
-    if(i>0){ ctx.textAlign="left"; ctx.fillText(String(Math.round(maxY*i/5)), 8, gy+4); }
-  }
-  const vsLabel = vs==="own" ? "own class" : vs;
-  ctx.textAlign="center";
-  ctx.fillText("TTK body (s, vs "+vsLabel+") →", Wpx/2, Hpx-6);
-  ctx.save(); ctx.translate(16,T+8); ctx.rotate(-Math.PI/2); ctx.textAlign="left"; ctx.fillText("DPS body →",0,0); ctx.restore();
-  scPts = data.map(w=>({name:w.name, cls:w.cls, meta:!!w.meta, x:px(ttkFor(w,vs)), y:py(effDps(w)), ttk:ttkFor(w,vs), dps:effDps(w)}));
-  scPts.forEach(p=>{
-    if (p.meta){ ctx.beginPath(); ctx.arc(p.x,p.y,8,0,7); ctx.strokeStyle="#f4c14d"; ctx.lineWidth=2; ctx.stroke(); }
-    ctx.beginPath(); ctx.arc(p.x,p.y,5,0,7); ctx.fillStyle=CLS_COLOR[p.cls]; ctx.fill();
-  });
-}
-const tip = document.createElement("div"); tip.className="tip"; document.body.appendChild(tip);
-$("#scatter").addEventListener("mousemove", e=>{
-  const r = $("#scatter").getBoundingClientRect();
-  const lx=e.clientX-r.left, ly=e.clientY-r.top;
-  let best=null, bd=1e9;
-  scPts.forEach(p=>{ const d=(p.x-lx)**2+(p.y-ly)**2; if(d<bd){bd=d;best=p;} });
-  if (best && bd < 144){
-    tip.style.display="block";
-    tip.innerHTML=`<b>${esc(best.name)}</b> (${CLS_LABEL[best.cls]})<br>Time-to-Kill: ${best.ttk.toFixed(2)}s<br>DPS (damage/sec): ${best.dps.toFixed(0)}`;
-    const tw=tip.offsetWidth, th=tip.offsetHeight, pad=8;
-    let left=e.clientX+14, top=e.clientY+12;
-    if (left+tw+pad > window.innerWidth) left = e.clientX - tw - 14;
-    if (top+th+pad > window.innerHeight) top = e.clientY - th - 12;
-    tip.style.left=Math.max(8,left)+"px"; tip.style.top=Math.max(8,top)+"px";
-  } else { tip.style.display="none"; }
-});
-$("#scatter").addEventListener("mouseleave", ()=>{ tip.style.display="none"; });
-$("#scatter").addEventListener("click", e=>{
-  const r = $("#scatter").getBoundingClientRect();
-  const lx=e.clientX-r.left, ly=e.clientY-r.top;
-  let best=null, bd=1e9;
-  scPts.forEach(p=>{ const d=(p.x-lx)**2+(p.y-ly)**2; if(d<bd){bd=d;best=p;} });
-  if (best && bd < 144) toggleCmp(best.name);
-});
-$("#vscls").addEventListener("change", e=>{ state.vsCls=e.target.value; drawScatter(); });
-window.addEventListener("resize", ()=>{ drawScatter(); });
-
-/* ---------- analytics: bars ---------- */
-function barRows(list, key, asc){
-  const items = list.filter(w=>w[key]!=null).sort((a,b)=> asc ? a[key]-b[key] : b[key]-a[key]);
-  if (!items.length) return "<div style='color:var(--muted);font-size:12px'>No data.</div>";
-  const max = Math.max(...items.map(w=>w[key]));
-  return items.map(w=>{
-    const pctW = (w[key]/max*100).toFixed(1);
-    const col = CLS_COLOR[w.cls];
-    return `<div class="brow"><span class="bname">${esc(w.name)}${w.meta?" ⭐"+(w.meta_pending?"?":""):""}</span><div class="btrack"><div class="bfill" style="width:${pctW}%;background:${col}"></div></div><span class="bval">${fmt(w[key])}</span></div>`;
-  }).join("");
-}
-function drawBars(){
-  const groups = ["light","medium","heavy"].filter(c => state.cls==="all"||state.cls===c);
-  const mk = (key, asc) => groups.map(c=>{
-    const list = W.filter(w=>w.cls===c);
-    return `<div class="bgroup"><h3>${CLS_LABEL[c]}</h3>${barRows(list,key,asc)}</div>`;
-  }).join("");
-  $("#bars-dpm .bars").innerHTML = mk("dpm_body", false);
-  $("#bars-rt .bars").innerHTML = mk("rt_tactical", true);
-}
-
-/* ---------- patch diff ---------- */
-const DIFF_FIELDS = ["dmg_body","dmg_head","dmg_env","rpm","mag","rt_tactical","rt_empty",
-  "dd_min","dd_max","dd_mod","burst_shots","burst_delay","dpm_body","dpm_head","dps_body","dps_head",
-  "ttk_b_light","stk_b_light","acc_b_light","ttk_h_light","stk_h_light","acc_h_light",
-  "ttk_b_med","stk_b_med","acc_b_med","ttk_h_med","stk_h_med","acc_h_med",
-  "ttk_b_heavy","stk_b_heavy","acc_b_heavy","ttk_h_heavy","stk_h_heavy","acc_h_heavy"];
-const DIFF_LABELS = {
-  dmg_body:"Damage body", dmg_head:"Damage head", dmg_env:"Damage env",
-  rpm:"RPM", mag:"Magazine", rt_tactical:"RT tactical (s)", rt_empty:"RT empty (s)",
-  dd_min:"DD min range (m)", dd_max:"DD max range (m)", dd_mod:"DD modifier @ max",
-  burst_shots:"Shots per burst", burst_delay:"Burst delay (s)",
-  dpm_body:"DPM body", dpm_head:"DPM head", dps_body:"DPS body", dps_head:"DPS head",
-  ttk_b_light:"TTK body vs Light (s)", stk_b_light:"STK body vs Light", acc_b_light:"REQ ACC body vs Light",
-  ttk_h_light:"TTK head vs Light (s)", stk_h_light:"STK head vs Light", acc_h_light:"REQ ACC head vs Light",
-  ttk_b_med:"TTK body vs Medium (s)", stk_b_med:"STK body vs Medium", acc_b_med:"REQ ACC body vs Medium",
-  ttk_h_med:"TTK head vs Medium (s)", stk_h_med:"STK head vs Medium", acc_h_med:"REQ ACC head vs Medium",
-  ttk_b_heavy:"TTK body vs Heavy (s)", stk_b_heavy:"STK body vs Heavy", acc_b_heavy:"REQ ACC body vs Heavy",
-  ttk_h_heavy:"TTK head vs Heavy (s)", stk_h_heavy:"STK head vs Heavy", acc_h_heavy:"REQ ACC head vs Heavy"
-};
-const DIFF_DIR = { // "up" = higher is better, "down" = lower is better, null = neutral
-  dmg_body:"up", dmg_head:"up", dmg_env:"up", rpm:"up", mag:"up",
-  rt_tactical:"down", rt_empty:"down",
-  dpm_body:"up", dpm_head:"up", dps_body:"up", dps_head:"up",
-  ttk_b_light:"down", ttk_h_light:"down", ttk_b_med:"down", ttk_h_med:"down", ttk_b_heavy:"down", ttk_h_heavy:"down"
-};
-function renderDiffUI(){
-  const vers = [...VERSIONS].sort(cmpVersions);
-  $("#diff-a").innerHTML = $("#diff-b").innerHTML = vers.map(v=>`<option value="${v}">${v}</option>`).join("");
-  const go=$("#diff-go"), aEl=$("#diff-a"), bEl=$("#diff-b");
-  if (vers.length >= 2){
-    aEl.value = vers[0]; bEl.value = vers[vers.length-1];
-    go.disabled=false; aEl.disabled=false; bEl.disabled=false;
-    $("#diff-out").innerHTML = "Select two versions to compare.";
-  } else {
-    go.disabled=true; aEl.disabled=true; bEl.disabled=true;
-    $("#diff-out").innerHTML = `<p>Only one version is available so far — <b>${vers[0]||"—"}</b>. Snapshots accumulate as the live sheet reports new versions — run <code>python update_snapshots.py</code> (or the manual update workflow) to capture one.</p>`;
-  }
-}
-$("#diff-go").addEventListener("click", async ()=>{
-  const a = $("#diff-a").value, b = $("#diff-b").value;
-  if (a===b){ $("#diff-out").innerHTML="Pick two <i>different</i> versions."; return; }
-  let A, B;
-  try { A = await getVersion(a); B = await getVersion(b); }
-  catch(e){ $("#diff-out").innerHTML=`Could not load version data.`; return; }
-  const namesB = new Set(B.map(w=>w.name)), namesA = new Set(A.map(w=>w.name));
-  const rows=[];
-  A.forEach(w=>{
-    const w2 = B.find(x=>x.name===w.name);
-    if (!w2){ rows.push({type:"removed", name:w.name}); return; }
-    DIFF_FIELDS.forEach(f=>{
-      const va=w[f], vb=w2[f];
-      if (va!==vb && (va==null||typeof va=="number") && (vb==null||typeof vb=="number"))
-        rows.push({type:"change", name:w.name, field:f, va, vb});
-    });
-  });
-  B.forEach(w=>{ if (!namesA.has(w.name)) rows.push({type:"added", name:w.name}); });
-  const changes = rows.filter(r=>r.type==="change");
-  const added = rows.filter(r=>r.type==="added");
-  const removed = rows.filter(r=>r.type==="removed");
-  if (!rows.length){ $("#diff-out").innerHTML=`No stat changes detected between <b>${a}</b> and <b>${b}</b>.`; return; }
-  const arrowFor = (f, va, vb) => {
-    const d = DIFF_DIR[f];
-    if (!d || typeof va!=="number" || typeof vb!=="number" || va===vb) return "";
-    const improved = d==="up" ? vb>va : vb<va;
-    return ` <span class="${improved?"up":"down"}">${improved?"▲":"▼"}</span>`;
-  };
-  const body = rows.map(r=>{
-    if (r.type==="added") return `<tr class="added"><td>${esc(r.name)}</td><td>—</td><td>—</td><td>Added in ${b}</td></tr>`;
-    if (r.type==="removed") return `<tr class="removed"><td>${esc(r.name)}</td><td>—</td><td>—</td><td>Removed in ${b}</td></tr>`;
-    return `<tr><td>${esc(r.name)}</td><td>${DIFF_LABELS[r.field]||r.field}</td><td class="chg">${fmt(r.va)}</td><td class="chg">${fmt(r.vb)}${arrowFor(r.field,r.va,r.vb)}</td></tr>`;
-  }).join("");
-  $("#diff-out").innerHTML = `<p><b>${a}</b> → <b>${b}</b>: ${changes.length} stat change${changes.length===1?"":"s"} across ${A.length} shared weapons · <span class="up">+${added.length} added</span> · <span class="down">−${removed.length} removed</span>.</p>
-    <table class="diff"><thead><tr><th>Weapon</th><th>Field</th><th>${a}</th><th>${b}</th></tr></thead>
-    <tbody>${body}</tbody></table>`;
-});
-
-/* ---------- live sync ---------- */
-function setSync(mode){
-  $("#sync").textContent = mode==="live"
-    ? "Live data · synced " + new Date().toLocaleTimeString()
-    : "Embedded snapshot (offline mode)";
-}
+function setSync(mode){ $("#sync").textContent = mode==="live" ? "Live data · synced "+new Date().toLocaleTimeString() : "Embedded snapshot (offline mode)"; }
 async function loadLive(){
   try{
-    const r = await fetch(SHEET_URL);
-    if (!r.ok) throw new Error("http");
-    const rows = parseCSV(await r.text());
-    const m = (rows[0][0]||"").match(/ver\.\s*([\d.]+)/i);
-    const ver = m ? m[1] : "live";
-    const data = parseWeapons(rows);
-    if (!data.length) throw new Error("empty");
-    LATEST = data;
-    if (!VERSIONS.includes(ver)) VERSIONS.push(ver);
-    W = data;
-    $("#verbadge").textContent = "VER. " + ver.toUpperCase();
+    const r=await fetch(SHEET_URL); if(!r.ok) throw new Error("http");
+    const rows=parseCSV(await r.text());
+    const m=(rows[0][0]||"").match(/ver\.\s*([\d.]+)/i); const ver=m?m[1]:"live";
+    const data=parseWeapons(rows); if(!data.length) throw new Error("empty");
+    LATEST=data; W=data;
+    if(!VERSIONS.includes(ver)) VERSIONS.push(ver);
+    renderHero(); renderTabs(); renderRoster(); renderLists(); animQuad(); initDiff();
     setSync("live");
-    renderAll(); renderDiffUI(); syncURL(); updateTray();
-  }catch(e){
-    $("#verbadge").textContent = "VER. " + latestVer().toUpperCase();
-    setSync("embedded");
-  }
+  }catch(e){ setSync("embedded"); }
 }
 
-/* ---------- section nav scroll spy ---------- */
-const secLinks=[...document.querySelectorAll(".section-nav a")];
-function setNavActive(key){ secLinks.forEach(a=>a.classList.toggle("active",a.dataset.sec===key)); }
-const io=new IntersectionObserver(entries=>{
-  entries.forEach(en=>{ if (en.isIntersecting) setNavActive(en.target.id==="main"?"weapons":en.target.id); });
-},{rootMargin:"-40% 0px -55% 0px"});
-[$("#main"),$("#analytics"),$("#diff")].forEach(el=>io.observe(el));
-secLinks.forEach(a=>a.addEventListener("click",()=>setNavActive(a.dataset.sec)));
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.06});
+document.querySelectorAll(".section").forEach(s=>{ s.classList.add("reveal"); io.observe(s); });
 
-renderAll(); renderDiffUI(); syncURL(); updateTray(); loadLive();
+readURLState();
+renderHero(); renderTabs(); renderRoster(); renderLists(); initDiff(); animQuad();
+if(VERSIONS.length>=2) runDiff();
+loadLive();
 </script>
 </body>
 </html>
