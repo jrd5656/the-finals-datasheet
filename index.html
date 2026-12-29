@@ -339,6 +339,7 @@ const fmt = v => v==null?"-":(typeof v=="number"?(Math.round(v*100)/100).toStrin
 function effDps(w,head){ const d=head?w.dps_head:w.dps_body, dmg=head?w.dmg_head:w.dmg_body; if(d==null) return null;
   if(w.burst_shots!=null&&w.burst_delay!=null&&w.rpm>0&&w.burst_shots>1&&dmg!=null){ const shot=60/w.rpm, cycle=(w.burst_shots-1)*shot+w.burst_delay; if(cycle>0) return (w.burst_shots*dmg)/cycle; } return d; }
 function magDmg(w){ return (w.dmg_body!=null&&w.mag!=null)? w.dmg_body*w.mag : null; }
+function ownTtk(w){ return w["ttk_b_"+(w.cls==="medium"?"med":w.cls)]; }
 const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>';
 const FIELD_LABELS = {
   dmg_body:"Damage body", dmg_head:"Damage head", dmg_env:"Damage env",
@@ -385,14 +386,13 @@ function sortList(list){
     rank:(a,b)=>(effDps(b)||0)-(effDps(a)||0),
     name:(a,b)=>a.name.localeCompare(b.name),
     cls:(a,b)=>a.cls.localeCompare(b.cls)||a.name.localeCompare(b.name),
-    ttk:(a,b)=>(a["ttk_b_"+a.cls]??99)-(b["ttk_b_"+b.cls]??99),
+    ttk:(a,b)=>(ownTtk(a)??99)-(ownTtk(b)??99),
     rpm:(a,b)=>(b.rpm||0)-(a.rpm||0)};
   return [...list].sort(by[s]);
 }
 function renderRoster(){
   const list = sortList(W.filter(w=>(state.cls==="all"||w.cls===state.cls)&&(!state.q||w.name.toLowerCase().includes(state.q)||(w.type||"").toLowerCase().includes(state.q))));
   $("#roster").innerHTML = list.map((w,i)=>{
-    const ttk=w["ttk_b_"+w.cls];
     return `<div class="row ${state.cmp.includes(w.name)?"cmp-on":""}" style="--cc:${CC[w.cls]};--i:${Math.min(i,24)}" data-name="${esc(w.name)}">
       <span class="rank">${String(i+1).padStart(2,"0")}</span>
       <div class="rhead">
@@ -406,7 +406,7 @@ function renderRoster(){
       <div class="rs"><span class="k">DPS body</span><span class="v">${fmt(effDps(w))}</span></div>
       <div class="rs"><span class="k">RPM</span><span class="v">${fmt(w.rpm)}</span></div>
       <div class="rs"><span class="k">Magazine</span><span class="v">${fmt(w.mag)}</span></div>
-      <div class="rs"><span class="k">TTK ${CLS_LABEL[w.cls]}</span><span class="v">${ttk==null?"-":ttk.toFixed(2)+"<small>s</small>"}</span></div>
+      <div class="rs"><span class="k">Reload</span><span class="v">${w.rt_tactical==null?"-":fmt(w.rt_tactical)+"<small>s</small>"}</span></div>
       <div class="ract">
         <button class="btn" data-act="cmp">${state.cmp.includes(w.name)?"Remove":"Compare"}</button>
         <button class="btn solid" data-act="detail">Details</button>
