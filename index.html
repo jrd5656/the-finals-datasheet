@@ -126,7 +126,7 @@ main{max-width:1320px;margin:0 auto;padding:8px 28px 46px}
 .an-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
 .an-left{display:flex;flex-direction:column;gap:16px}
 @media (max-width:980px){.an-grid{grid-template-columns:1fr}}
-#quad{width:100%;height:420px;display:block;background:var(--black);border:1px solid var(--line)}
+#quad{width:100%;height:540px;display:block;background:var(--black);border:1px solid var(--line)}
 .ranklist{display:flex;flex-direction:column;gap:3px}
 .rk{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;font-size:12px}
 .rk .n{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;letter-spacing:.04em}
@@ -257,7 +257,7 @@ footer h3{font-size:16px;letter-spacing:.2em;color:#fff;margin:28px 0 12px}
 <section class="section" id="analytics">
   <div class="sec-kick">The Finals | Analytics</div>
   <div class="section-head"><h2>Efficiency <em>Quadrant</em> &amp; Damage per Magazine</h2></div>
-  <p class="hint">Left: damage-per-magazine × time-to-kill (target class selectable: light / medium / heavy / own; heavy by default), split into quadrants; top-right is the sweet spot, with heavy weapons ranked beneath it. Right: light and medium ranked by damage per magazine. All magazine bars share one scale across panels; weapons without a magazine (throwing knives, bows, SA1216, ARN-220) are omitted. Click a point or row to add it to the compare tray.</p>
+  <p class="hint">Left: damage-per-magazine × time-to-kill (target class selectable: light / medium / heavy / own; heavy by default), split into quadrants; top-right is the sweet spot. Right: weapons ranked by damage per magazine. The class tabs above filter every panel here too — picking a class shows only its weapons and switches the TTK axis to your own class. Magazine bars share one scale within a view; weapons without a magazine (throwing knives, bows, SA1216, ARN-220) are omitted. Click a point or row to add it to the compare tray.</p>
   <div class="an-grid">
     <div class="an-left">
     <div class="panel">
@@ -269,15 +269,15 @@ footer h3{font-size:16px;letter-spacing:.2em;color:#fff;margin:28px 0 12px}
       </div>
       <canvas id="quad" role="img" aria-label="Quadrant scatter of time-to-kill versus damage per second"></canvas>
       <div class="legend">
-        <span class="lg"><span class="swatch" style="background:var(--c-light)"></span>Light</span>
-        <span class="lg"><span class="swatch" style="background:var(--c-medium)"></span>Medium</span>
-        <span class="lg"><span class="swatch" style="background:var(--c-heavy)"></span>Heavy</span>
+        <span class="lg" data-c="light"><span class="swatch" style="background:var(--c-light)"></span>Light</span>
+        <span class="lg" data-c="medium"><span class="swatch" style="background:var(--c-medium)"></span>Medium</span>
+        <span class="lg" data-c="heavy"><span class="swatch" style="background:var(--c-heavy)"></span>Heavy</span>
         <span class="lg"><span class="swatch" style="background:transparent;border:2px solid #F4C14D"></span>Meta (⭐)</span>
       </div>
     </div>
-    <div class="panel"><h3>Damage per magazine: Heavy</h3><div class="ranklist" id="ranklist-heavy"></div></div>
+    <div class="panel" id="heavy-panel"><h3>Damage per magazine: Heavy</h3><div class="ranklist" id="ranklist-heavy"></div></div>
     </div>
-    <div class="panel"><h3>Damage per magazine</h3><div class="ranklist" id="ranklist"></div></div>
+    <div class="panel"><h3 id="dpm-h">Damage per magazine</h3><div class="ranklist" id="ranklist"></div></div>
   </div>
   <div class="panel" style="margin-top:16px"><h3>Tactical reload (s): lower is better</h3><div class="ranklist" id="reloadlist"></div></div>
 </section>
@@ -355,6 +355,7 @@ const FIELD_LABELS = {
   ttk_h_heavy:"TTK head vs Heavy (s)", stk_h_heavy:"STK head vs Heavy", acc_h_heavy:"REQ ACC head vs Heavy"};
 
 const state = {cls:"all", q:"", sort:"rank", cmp:[]};
+const curW = () => state.cls==="all" ? W : W.filter(w=>w.cls===state.cls);
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function countUp(el,to){ if(RM||to==null){el.textContent=to;return;} const t0=performance.now();
   const step=now=>{ const k=Math.min(1,(now-t0)/700); el.textContent=Math.round(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); };
@@ -377,7 +378,7 @@ function renderTabs(){
   $("#tabs").innerHTML = ["all","light","medium","heavy"].map(k=>
     `<button class="tab ${state.cls===k?"active":""}" data-k="${k}">${k==="all"?"All":CLS_LABEL[k]}<small>${counts[k]}</small></button>`).join("");
 }
-$("#tabs").addEventListener("click",e=>{ const b=e.target.closest(".tab"); if(!b) return; state.cls=b.dataset.k; renderTabs(); renderRoster(); syncURL(); });
+$("#tabs").addEventListener("click",e=>{ const b=e.target.closest(".tab"); if(!b) return; state.cls=b.dataset.k; renderTabs(); renderRoster(); renderLists(); setYMode(state.cls==="all"?"heavy":"own"); drawQuad(); syncURL(); });
 $("#q").addEventListener("input",e=>{ state.q=e.target.value.toLowerCase(); renderRoster(); syncURL(); });
 $("#sort").addEventListener("change",e=>{ state.sort=e.target.value; renderRoster(); syncURL(); });
 
@@ -406,7 +407,7 @@ function renderRoster(){
       <div class="rs"><span class="k">DPS body</span><span class="v">${fmt(effDps(w))}</span></div>
       <div class="rs"><span class="k">RPM</span><span class="v">${fmt(w.rpm)}</span></div>
       <div class="rs"><span class="k">Magazine</span><span class="v">${fmt(w.mag)}</span></div>
-      <div class="rs"><span class="k">Reload</span><span class="v">${w.rt_tactical==null?"-":fmt(w.rt_tactical)+"<small>s</small>"}</span></div>
+      <div class="rs"${w.rt_tactical==null?(w.rt_empty!=null?` title="No tactical reload in the datasheet — empty reload ${fmt(w.rt_empty)}s"`:` title="No reload time listed in the datasheet"`):""}><span class="k">Reload</span><span class="v">${w.rt_tactical==null?"-":fmt(w.rt_tactical)+"<small>s</small>"}</span></div>
       <div class="ract">
         <button class="btn" data-act="cmp">${state.cmp.includes(w.name)?"Remove":"Compare"}</button>
         <button class="btn solid" data-act="detail">Details</button>
@@ -489,34 +490,57 @@ let yMode="heavy";
 function drawQuad(){
   const cv=$("#quad"), dpr=window.devicePixelRatio||1, Wp=cv.clientWidth, Hp=cv.clientHeight;
   cv.width=Wp*dpr; cv.height=Hp*dpr; const ctx=cv.getContext("2d"); ctx.scale(dpr,dpr);
-  const pad={l:56,r:18,t:18,b:44};
+  const pad={l:66,r:28,t:28,b:56};
   const yf=w=>yMode==="own"?w["ttk_b_"+(w.cls==="medium"?"med":w.cls)]:w["ttk_b_"+(yMode==="medium"?"med":yMode)];
-  const data=W.map(w=>({w,x:magDmg(w),y:yf(w)})).filter(p=>p.y!=null&&p.x!=null);
-  const xmax=Math.max(...data.map(p=>p.x))*1.06, ymax=Math.max(...data.map(p=>p.y))*1.1;
-  const mx=pad.l+(Wp-pad.l-pad.r)*.5, my=pad.t+(Hp-pad.t-pad.b)*.5;
-  ctx.strokeStyle="rgba(255,255,255,.08)"; ctx.lineWidth=1;
+  const data=curW().map(w=>({w,x:magDmg(w),y:yf(w)})).filter(p=>p.y!=null&&p.x!=null);
+  pts=[];
+  if(!data.length){ ctx.fillStyle="#77777E"; ctx.font="13px Saira"; ctx.textAlign="center"; ctx.fillText("No weapons with magazine + TTK data in this view",Wp/2,Hp/2); return; }
+  const xmax=Math.max(...data.map(p=>p.x))*1.06, ymax=Math.max(...data.map(p=>p.y))*1.12;
+  const X=v=>pad.l+(Wp-pad.l-pad.r)*(v/xmax), Y=v=>pad.t+(Hp-pad.t-pad.b)*(1-v/ymax);
+  const mx=X(xmax/2), my=Y(ymax/2);
+  ctx.strokeStyle="rgba(255,255,255,.07)"; ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){ const gx=X(xmax*i/4), gy=Y(ymax*i/4);
+    ctx.beginPath(); ctx.moveTo(gx,pad.t); ctx.lineTo(gx,Hp-pad.b); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pad.l,gy); ctx.lineTo(Wp-pad.r,gy); ctx.stroke(); }
+  ctx.strokeStyle="rgba(255,255,255,.2)";
   ctx.beginPath(); ctx.moveTo(mx,pad.t); ctx.lineTo(mx,Hp-pad.b); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(pad.l,my); ctx.lineTo(Wp-pad.r,my); ctx.stroke();
-  ctx.fillStyle="rgba(255,255,255,.28)"; ctx.font="700 11px 'Saira Extra Condensed'";
-  ctx.textAlign="right"; ctx.fillText("HIGH DMG/MAG · FAST TTK",Wp-pad.r-8,pad.t+16);
-  ctx.textAlign="left"; ctx.fillText("LOW DMG/MAG · FAST TTK",pad.l+8,pad.t+16);
-  ctx.textAlign="right"; ctx.fillText("HIGH DMG/MAG · SLOW TTK",Wp-pad.r-8,Hp-pad.b-10);
-  ctx.textAlign="left"; ctx.fillText("LOW DMG/MAG · SLOW TTK",pad.l+8,Hp-pad.b-10);
-  ctx.fillStyle="#77777E"; ctx.font="11px Saira";
-  for(let i=0;i<=4;i++){ const gx=pad.l+(Wp-pad.l-pad.r)*i/4;
-    ctx.textAlign="center"; ctx.fillText(Math.round(xmax*i/4),gx,Hp-pad.b+18); }
-  for(let i=0;i<=4;i++){ const gy=pad.t+(Hp-pad.t-pad.b)*i/4;
-    ctx.textAlign="right"; ctx.fillText((ymax*(1-i/4)).toFixed(1)+"s",pad.l-8,gy+4); }
-  ctx.textAlign="center"; ctx.fillStyle="#A9A9B0"; ctx.fillText("DMG PER MAG →",Wp/2,Hp-8);
-  ctx.save(); ctx.translate(14,Hp/2+40); ctx.rotate(-Math.PI/2); ctx.fillText({light:"TTK VS LIGHT",medium:"TTK VS MEDIUM",heavy:"TTK VS HEAVY",own:"TTK VS OWN CLASS"}[yMode]+" (LOWER = BETTER)",0,0); ctx.restore();
-  pts=[];
-  for(const [i,p] of data.entries()){ const px=pad.l+(Wp-pad.l-pad.r)*(p.x/xmax), py=pad.t+(Hp-pad.t-pad.b)*(1-p.y/ymax);
+  ctx.fillStyle="rgba(255,255,255,.24)"; ctx.font="700 11px 'Saira Extra Condensed'";
+  ctx.textAlign="right"; ctx.fillText("HIGH DMG/MAG · FAST TTK",Wp-pad.r-10,pad.t+18);
+  ctx.textAlign="left"; ctx.fillText("LOW DMG/MAG · FAST TTK",pad.l+10,pad.t+18);
+  ctx.textAlign="right"; ctx.fillText("HIGH DMG/MAG · SLOW TTK",Wp-pad.r-10,Hp-pad.b-12);
+  ctx.textAlign="left"; ctx.fillText("LOW DMG/MAG · SLOW TTK",pad.l+10,Hp-pad.b-12);
+  ctx.fillStyle="#A9A9B0"; ctx.font="12px Saira";
+  for(let i=0;i<=4;i++){ const gx=X(xmax*i/4);
+    ctx.textAlign="center"; ctx.fillText(Math.round(xmax*i/4),gx,Hp-pad.b+22); }
+  for(let i=0;i<=4;i++){ const gy=Y(ymax*i/4);
+    ctx.textAlign="right"; ctx.fillText((ymax*(1-i/4)).toFixed(2)+"s",pad.l-10,gy+4); }
+  ctx.textAlign="center"; ctx.font="600 12px Saira";
+  ctx.fillText("DAMAGE PER MAGAZINE →",Wp/2,Hp-12);
+  ctx.save(); ctx.translate(18,Hp/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText({light:"TTK VS LIGHT (S)",medium:"TTK VS MEDIUM (S)",heavy:"TTK VS HEAVY (S)",own:"TTK VS OWN CLASS (S)"}[yMode]+" · LOWER IS BETTER",0,0); ctx.restore();
+  const labeled=new Set(data.filter(p=>p.w.meta));
+  [...data].sort((a,b)=>b.x-a.x).slice(0,2).forEach(p=>labeled.add(p));
+  [...data].sort((a,b)=>a.y-b.y).slice(0,2).forEach(p=>labeled.add(p));
+  const placed=[];
+  for(const [i,p] of data.entries()){ const px=X(p.x), py=Y(p.y);
     const col=getComputedStyle(document.documentElement).getPropertyValue("--c-"+p.w.cls).trim();
     const k=RM?1:Math.max(0,Math.min(1,quadT*1.6-(i/data.length)*.6));
-    const r=(p.w.meta?6:4.5)*(0.2+0.8*k);
     if(k<=0) continue;
+    const r=(p.w.meta?6.5:5)*(0.2+0.8*k);
     ctx.beginPath(); ctx.arc(px,py,r,0,7); ctx.fillStyle=col; ctx.globalAlpha=.95*k; ctx.fill(); ctx.globalAlpha=1;
-    if(p.w.meta&&k>.6){ ctx.beginPath(); ctx.arc(px,py,9.5,0,7); ctx.strokeStyle="#F4C14D"; ctx.lineWidth=2; ctx.stroke(); }
+    if(p.w.meta&&k>.6){ ctx.beginPath(); ctx.arc(px,py,10,0,7); ctx.strokeStyle="#F4C14D"; ctx.lineWidth=2; ctx.stroke(); }
+    if(labeled.has(p)&&k>.8){ ctx.font="600 11px Saira";
+      const right=px<Wp-pad.r-90;
+      ctx.textAlign=right?"left":"right";
+      let tx=right?px+12:px-12, ty=py+4;
+      const wdt=ctx.measureText(p.w.name).width;
+      const box=()=>({x:right?tx:tx-wdt,y:ty-10,w:wdt,h:13});
+      let tries=0;
+      while(tries<6&&placed.some(q=>{const r=box();return r.x<q.x+q.w&&r.x+r.w>q.x&&r.y<q.y+q.h&&r.y+r.h>q.y;})){ ty+=14; tries++; }
+      placed.push(box());
+      ctx.lineWidth=3; ctx.strokeStyle="rgba(0,0,0,.8)"; ctx.strokeText(p.w.name,tx,ty);
+      ctx.fillStyle="#fff"; ctx.fillText(p.w.name,tx,ty); }
     pts.push({px,py,p}); }
 }
 function quadHit(e){ const r=$("#quad").getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
@@ -524,7 +548,7 @@ function quadHit(e){ const r=$("#quad").getBoundingClientRect(), mx=e.clientX-r.
 $("#quad").addEventListener("mousemove",e=>{
   const best=quadHit(e);
   if(best){ tip.style.display="block"; tip.style.left=(e.clientX+14)+"px"; tip.style.top=(e.clientY-10)+"px";
-    tip.innerHTML=`<b>${esc(best.p.w.name)}</b> (${CLS_LABEL[best.p.w.cls]})<br>TTK: ${best.p.y.toFixed(2)}s · DMG/MAG: ${Math.round(best.p.x)}`;
+    tip.innerHTML=`<b>${esc(best.p.w.name)}</b> (${CLS_LABEL[best.p.w.cls]})<br>TTK: ${best.p.y.toFixed(2)}s · DMG/MAG: ${Math.round(best.p.x)}<br>DPS: ${fmt(effDps(best.p.w))} · Mag: ${fmt(best.p.w.mag)} · RPM: ${fmt(best.p.w.rpm)}`;
     $("#quad").style.cursor="pointer"; } else { tip.style.display="none"; $("#quad").style.cursor="default"; }
 });
 $("#quad").addEventListener("mouseleave",()=>tip.style.display="none");
@@ -545,12 +569,17 @@ function rankRows(list,key,asc,max){
       <div class="t"><div class="f" style="width:${pct}%"></div></div><span class="v">${fmt(get(w))}</span></div>`;}).join("");
 }
 function renderLists(){
-  const gmax=Math.max(...W.map(magDmg).filter(v=>v!=null))||1;
-  $("#ranklist").innerHTML=["light","medium"].map(c=>
-    `<div class="rkgroup" style="--cc:${CC[c]}">${CLS_LABEL[c]}</div>`+rankRows(W.filter(w=>w.cls===c),magDmg,false,gmax)).join("");
+  const list=curW();
+  const gmax=Math.max(...list.map(magDmg).filter(v=>v!=null))||1;
+  const classes=state.cls==="all"?["light","medium","heavy"]:[state.cls];
+  $("#dpm-h").textContent=state.cls==="all"?"Damage per magazine":"Damage per magazine: "+CLS_LABEL[state.cls];
+  document.querySelectorAll(".legend .lg[data-c]").forEach(el=>{ el.style.display=(state.cls==="all"||el.dataset.c===state.cls)?"":"none"; });
+  $("#ranklist").innerHTML=classes.map(c=>
+    `<div class="rkgroup" style="--cc:${CC[c]}">${CLS_LABEL[c]}</div>`+rankRows(list.filter(w=>w.cls===c),magDmg,false,gmax)).join("");
+  $("#heavy-panel").hidden=state.cls!=="all";
   $("#ranklist-heavy").innerHTML=rankRows(W.filter(w=>w.cls==="heavy"),magDmg,false,gmax);
-  $("#reloadlist").innerHTML=["light","medium","heavy"].map(c=>
-    `<div class="rkgroup" style="--cc:${CC[c]}">${CLS_LABEL[c]}</div>`+rankRows(W.filter(w=>w.cls===c),"rt_tactical",true)).join("");
+  $("#reloadlist").innerHTML=classes.map(c=>
+    `<div class="rkgroup" style="--cc:${CC[c]}">${CLS_LABEL[c]}</div>`+rankRows(list.filter(w=>w.cls===c),"rt_tactical",true)).join("");
 }
 for(const _id of ["#ranklist","#ranklist-heavy"]) $(_id).addEventListener("click",e=>{ const r=e.target.closest(".rk"); if(r) toggleCmp(r.querySelector(".n").textContent.replace("★","").trim()); });
 
@@ -698,6 +727,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.ta
 document.querySelectorAll(".section").forEach(s=>{ s.classList.add("reveal"); io.observe(s); });
 
 readURLState();
+if(state.cls!=="all") setYMode("own");
 renderHero(); renderTabs(); renderRoster(); renderLists(); initDiff(); animQuad();
 if(VERSIONS.length>=2) runDiff();
 loadLive();
